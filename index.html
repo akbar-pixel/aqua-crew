@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="midnight" data-font="jakarta" data-scale="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070d19" />
+  <title>Aqua Crew — Early Flood Warning &amp; Smart Evacuation System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- SVG Directional Motion Blur Filters (60fps GPU Accelerated) -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <filter id="mb-vertical" x="-5%" y="-25%" width="110%" height="150%">
+        <feGaussianBlur id="mb-vertical-blur" in="SourceGraphic" stdDeviation="0 0" />
+      </filter>
+      <filter id="mb-horizontal" x="-25%" y="-5%" width="150%" height="110%">
+        <feGaussianBlur id="mb-horizontal-blur" in="SourceGraphic" stdDeviation="0 0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="app-shell" id="appShell">
+    <div class="ambient-glow" id="ambientGlow"></div>
+
+    <!-- HEADS-UP NOTIFICATION BANNER (Saat HP Nyala / Layar Aktif) -->
+    <div class="heads-up-banner" id="headsUpBanner" role="alert" aria-live="assertive">
+      <div class="hu-icon" id="huIcon">⚠️</div>
+      <div class="hu-body">
+        <div class="hu-top">
+          <span class="hu-tag" id="huTag">PERINGATAN BANJIR</span>
+          <span class="hu-time">Baru saja • Bunyi Beep</span>
+        </div>
+        <div class="hu-title" id="huTitle">Ketinggian Air 178 cm — BAHAYA</div>
+        <div class="hu-desc" id="huDesc">Penyumbatan sampah terdeteksi. Segera menepi ke Posko Balai Desa.</div>
+      </div>
+      <button class="hu-close" id="huCloseBtn" type="button" aria-label="Tutup notifikasi">✕</button>
+    </div>
+
+    <!-- TOP WEBSITE NAVIGATION HEADER -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+              <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title-row">
+              <span class="brand-title">Aqua Crew</span>
+              <span class="live-chip"><span class="live-dot"></span>LIVE TELEMETRY</span>
+            </div>
+            <div class="brand-sub" id="stationSubtitle">Pos Pantau Cipinang • Pondok Kelapa, Jakarta Timur</div>
+          </div>
+        </div>
+
+        <!-- DESKTOP NAVIGATION TABS -->
+        <nav class="desktop-nav" aria-label="Navigasi Website">
+          <button class="d-nav-btn active" type="button" data-dtab="all">Dashboard Lengkap</button>
+          <button class="d-nav-btn" type="button" data-dtab="monitor">Monitor Sensor</button>
+          <button class="d-nav-btn" type="button" data-dtab="evakuasi">
+            Peta Evakuasi
+            <span class="nav-alert-dot" id="desktopEvacDot"></span>
+          </button>
+        </nav>
+
+        <div class="header-actions">
+          <button class="pill-btn audio-pill" id="audioUnlockBtn" type="button" title="Aktifkan Sistem Audio Alarm">
+            <span class="audio-dot" id="audioDot"></span>
+            <span id="audioBtnLabel">Aktifkan Suara</span>
+          </button>
+          <button class="icon-pill-btn" id="openSettingsBtn" type="button" aria-label="Buka Pengaturan">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span>Settings</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN SCROLLABLE CONTENT -->
+    <main class="app-scroll" id="appScroll">
+      <div class="tab-stage" id="tabStage">
+        <div class="dashboard-grid" id="dashboardGrid">
+          <!-- COLUMN 1: TELEMETRY, AI DIAGNOSIS, CAMERA & WEATHER -->
+          <section class="col-monitor tab-view active" id="viewMonitor" aria-label="Monitor Sensor dan Cuaca">
+            <!-- HERO TELEMETRY CARD -->
+            <article class="bento-card hero-card" id="heroCard">
+              <div class="card-top-row">
+                <span class="eyebrow">KETINGGIAN MUKA AIR REAL-TIME</span>
+                <span class="status-badge safe" id="statusBadge">
+                  <span class="pulse-dot"></span>
+                  <span id="statusText">AMAN</span>
+                </span>
+              </div>
+
+              <div class="hero-main-grid">
+                <div class="hero-metrics">
+                  <div class="metric-readout" id="metricReadout">
+                    <span class="metric-value" id="waterValueDisplay">45</span>
+                    <span class="metric-unit" id="waterUnitDisplay">cm</span>
+                  </div>
+                  <div class="metric-delta" id="waterDeltaText">Stabil • 0.0 cm/mnt</div>
+                  <div class="threshold-pills">
+                    <span class="mini-pill">Siaga: <strong id="siagaLabel">110 cm</strong></span>
+                    <span class="mini-pill">Bahaya: <strong id="bahayaLabel">150 cm</strong></span>
+                  </div>
+                </div>
+
+                <div class="tank-visual-box">
+                  <canvas id="waterCanvas" width="160" height="150"></canvas>
+                </div>
+              </div>
+            </article>
+
+            <!-- AI ROOT-CAUSE DIAGNOSIS CARD -->
+            <article class="bento-card diagnosis-card" id="diagnosisCard">
+              <div class="card-top-row">
+                <div class="card-title-icon">
+                  <span class="badge-icon ai">AI</span>
+                  <span class="card-title">Analisis Penyebab Kenaikan Air</span>
+                </div>
+                <span class="confidence-chip" id="diagnosisConfidence">Akurasi 97%</span>
+              </div>
+              <div class="diagnosis-headline" id="diagnosisHeadline">Kondisi Aliran Normal &amp; Lancar</div>
+              <p class="diagnosis-desc" id="diagnosisDesc">
+                Sensor ultrasonik, kamera deteksi sampah, dan radar cuaca BMKG menunjukkan aliran sungai terkendali tanpa hambatan.
+              </p>
+              <div class="factor-bars">
+                <div class="factor-item">
+                  <div class="factor-label">
+                    <span>Faktor Sampah (Kamera AI)</span>
+                    <strong id="factorTrashPct">12%</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill trash" id="factorTrashBar" style="width: 12%"></div></div>
+                </div>
+                <div class="factor-item">
+                  <div class="factor-label">
+                    <span>Faktor Curah Hujan (BMKG)</span>
+                    <strong id="factorRainPct">15%</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill rain" id="factorRainBar" style="width: 15%"></div></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- SUB-GRID ON DESKTOP: CAMERA + BMKG -->
+            <div class="sub-cards-grid">
+              <!-- ESP32-CAM AI TRASH DETECTION CARD -->
+              <article class="bento-card cam-card">
+                <div class="card-top-row">
+                  <div class="card-title-icon">
+                    <span class="badge-icon cam">CAM</span>
+                    <div>
+                      <div class="card-title">Kamera AI Deteksi Sampah</div>
+                      <div class="card-sub">ESP32-CAM Edge Vision</div>
+                    </div>
+                  </div>
+                  <button class="chip-toggle" id="nightVisionBtn" type="button">IR Malam</button>
+                </div>
+
+                <div class="cam-frame">
+                  <canvas id="camCanvas" width="420" height="200"></canvas>
+                  <div class="cam-hud-top">
+                    <span class="rec-pill"><span class="rec-dot"></span> LIVE AI</span>
+                    <span class="hud-meta" id="camHudMeta">Objek: 1 • Kepadatan 12%</span>
+                  </div>
+                  <div class="cam-hud-bottom">
+                    <span id="camModelTag">YOLOv8-Nano</span>
+                    <span id="camTimestamp">19:07:00 WIB</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- BMKG WEATHER TELEMETRY CARD -->
+              <article class="bento-card bmkg-card">
+                <div class="card-top-row">
+                  <div class="card-title-icon">
+                    <span class="badge-icon bmkg">BMKG</span>
+                    <div>
+                      <div class="card-title">Cuaca &amp; Curah Hujan</div>
+                      <div class="card-sub" id="bmkgRegionLabel">Pondok Kelapa, Jakarta Timur</div>
+                    </div>
+                  </div>
+                  <span class="source-pill" id="bmkgSourceBadge">Simulasi</span>
+                </div>
+
+                <div class="weather-main-row">
+                  <div class="weather-temp-group">
+                    <span class="weather-emoji" id="weatherEmoji">⛅</span>
+                    <div>
+                      <div class="weather-temp" id="weatherTemp">29°C</div>
+                      <div class="weather-cond" id="weatherCond">Berawan Tebal</div>
+                    </div>
+                  </div>
+                  <div class="weather-stats-grid">
+                    <div class="w-stat">
+                      <span class="w-stat-label">Hujan</span>
+                      <strong class="w-stat-val" id="weatherRainVal">4 mm/j</strong>
+                    </div>
+                    <div class="w-stat">
+                      <span class="w-stat-label">Lembap</span>
+                      <strong class="w-stat-val" id="weatherHumidity">78%</strong>
+                    </div>
+                    <div class="w-stat">
+                      <span class="w-stat-label">Angin</span>
+                      <strong class="w-stat-val" id="weatherWind">12 km/j</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="forecast-strip" id="forecastStrip">
+                  <div class="forecast-item">
+                    <span>+1 Jam</span>
+                    <strong>⛅</strong>
+                    <small id="fc1">6 mm/j</small>
+                  </div>
+                  <div class="forecast-item">
+                    <span>+2 Jam</span>
+                    <strong>🌦️</strong>
+                    <small id="fc2">10 mm/j</small>
+                  </div>
+                  <div class="forecast-item">
+                    <span>+3 Jam</span>
+                    <strong>🌧️</strong>
+                    <small id="fc3">14 mm/j</small>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- COLUMN 2: EVACUATION MAP, SHELTERS & SIMULATOR -->
+          <section class="col-evac tab-view" id="viewEvakuasi" aria-label="Peta Navigasi Evakuasi GPS">
+            <article class="bento-card radar-card">
+              <div class="card-top-row">
+                <div>
+                  <div class="card-title">Peta Navigasi Evakuasi &amp; Geofence GPS</div>
+                  <div class="card-sub">Alarm HP mati terkunci sampai Anda tiba di titik aman</div>
+                </div>
+                <div class="map-mode-pills">
+                  <button class="map-tab-btn active" id="mainMapVectorBtn" type="button">Peta Rute</button>
+                  <button class="map-tab-btn" id="mainMapOsmBtn" type="button">Peta Jalan</button>
+                </div>
+              </div>
+
+              <div class="radar-frame" id="mainRadarContainer">
+                <canvas id="radarCanvas" width="520" height="250"></canvas>
+                <iframe
+                  id="mainOsmFrame"
+                  class="osm-embed hidden"
+                  title="Peta Wilayah Pondok Kelapa"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  src="https://www.openstreetmap.org/export/embed.html?bbox=106.9240%2C-6.2530%2C106.9470%2C-6.2380&amp;layer=mapnik&amp;marker=-6.2458%2C106.9355"
+                ></iframe>
+                <div class="radar-overlay-stats">
+                  <div class="radar-stat-box">
+                    <span>Jarak ke Titik Aman</span>
+                    <strong id="evacDistanceText">285 m</strong>
+                  </div>
+                  <div class="radar-stat-box">
+                    <span>Estimasi Jalan Kaki</span>
+                    <strong id="evacEtaText">4 mnt</strong>
+                  </div>
+                  <a
+                    class="gmaps-ext-btn"
+                    id="mainGmapsLink"
+                    href="https://www.google.com/maps/dir/?api=1&destination=-6.2422,106.9398&travelmode=walking"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Google Maps ↗
+                  </a>
+                </div>
+              </div>
+
+              <div class="geofence-banner warning" id="geofenceBanner">
+                <span class="gf-icon" id="gfIcon">📍</span>
+                <div class="gf-text">
+                  <strong id="gfTitle">Posisi: Area Bantaran Sungai (Rawan)</strong>
+                  <span id="gfSub">Radius verifikasi aman: ≤ <span id="gfRadiusLabel">50</span> meter dari titik evakuasi</span>
+                </div>
+              </div>
+
+              <div class="shelter-list" id="shelterList">
+                <button class="shelter-item active" type="button" data-shelter="0">
+                  <div class="shelter-badge">1</div>
+                  <div class="shelter-info">
+                    <div class="shelter-name">Posko Utama Balai Desa</div>
+                    <div class="shelter-meta">Elevasi +14m dpl • Kapasitas 250 orang</div>
+                  </div>
+                  <div class="shelter-dist" id="shelterDist0">285 m</div>
+                </button>
+
+                <button class="shelter-item" type="button" data-shelter="1">
+                  <div class="shelter-badge">2</div>
+                  <div class="shelter-info">
+                    <div class="shelter-name">Masjid Al-Ikhlas Lantai 2</div>
+                    <div class="shelter-meta">Elevasi +11m dpl • Kapasitas 180 orang</div>
+                  </div>
+                  <div class="shelter-dist" id="shelterDist1">410 m</div>
+                </button>
+
+                <button class="shelter-item" type="button" data-shelter="2">
+                  <div class="shelter-badge">3</div>
+                  <div class="shelter-info">
+                    <div class="shelter-name">SDN 01 Bukit Tinggi</div>
+                    <div class="shelter-meta">Elevasi +18m dpl • Kapasitas 400 orang</div>
+                  </div>
+                  <div class="shelter-dist" id="shelterDist2">620 m</div>
+                </button>
+              </div>
+            </article>
+
+            <!-- SIMULATOR DEMO LOMBA -->
+            <section class="bento-card simulator-card" aria-label="Panel Simulator Demo Lomba">
+              <div class="sim-header">
+                <div>
+                  <div class="sim-title">🎛️ Simulator Sensor &amp; Demo Presentasi</div>
+                  <div class="sim-sub">Uji notifikasi HP Nyala vs Alarm + Maps HP Mati</div>
+                </div>
+                <button class="sim-collapse-btn" id="toggleSimBtn" type="button">Sembunyikan</button>
+              </div>
+
+              <div class="sim-body" id="simBody">
+                <div class="sim-mode-switch">
+                  <button class="mode-opt active" id="modePhoneOnBtn" type="button">📱 HP Nyala (Notif + Beep)</button>
+                  <button class="mode-opt" id="modePhoneOffBtn" type="button">🔒 HP Mati (Alarm + Maps)</button>
+                </div>
+
+                <div class="sim-control">
+                  <div class="sim-label-row">
+                    <span>Ketinggian Air (Ultrasonik)</span>
+                    <strong id="simWaterVal">45 cm</strong>
+                  </div>
+                  <input type="range" id="simWaterSlider" min="10" max="240" value="45" />
+                  <div class="preset-row">
+                    <button class="preset-btn" type="button" data-water="45" data-trash="12" data-rain="4">Normal 45cm</button>
+                    <button class="preset-btn" type="button" data-water="125" data-trash="48" data-rain="22">Siaga 125cm</button>
+                    <button class="preset-btn danger" type="button" data-water="178" data-trash="86" data-rain="12">Bahaya Sampah</button>
+                    <button class="preset-btn danger" type="button" data-water="185" data-trash="18" data-rain="78">Bahaya Hujan</button>
+                  </div>
+                </div>
+
+                <div class="sim-grid-2">
+                  <div class="sim-control">
+                    <div class="sim-label-row">
+                      <span>Sampah AI</span>
+                      <strong id="simTrashVal">12%</strong>
+                    </div>
+                    <input type="range" id="simTrashSlider" min="0" max="100" value="12" />
+                  </div>
+                  <div class="sim-control">
+                    <div class="sim-label-row">
+                      <span>Hujan BMKG</span>
+                      <strong id="simRainVal">4 mm/j</strong>
+                    </div>
+                    <input type="range" id="simRainSlider" min="0" max="100" value="4" />
+                  </div>
+                </div>
+
+                <div class="sim-control">
+                  <div class="sim-label-row">
+                    <span>Simulasi Perjalanan GPS ke Zona Aman</span>
+                    <strong id="simWalkVal">0% (Zona Rawan)</strong>
+                  </div>
+                  <div class="walk-row">
+                    <input type="range" id="simWalkSlider" min="0" max="100" value="0" />
+                    <button class="walk-auto-btn" id="autoWalkBtn" type="button">🚶 Jalan Aman</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- MOBILE BOTTOM NAVIGATION BAR -->
+    <nav class="bottom-nav" aria-label="Navigasi Mobile">
+      <button class="nav-item active" id="navMonitorBtn" type="button" data-tab="monitor">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+        </svg>
+        <span>Monitor</span>
+      </button>
+      <button class="nav-item" id="navEvakuasiBtn" type="button" data-tab="evakuasi">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="3 11 22 2 13 21 11 13 3 11" />
+        </svg>
+        <span>Evakuasi &amp; Maps</span>
+        <span class="nav-alert-dot" id="evacNavDot"></span>
+      </button>
+    </nav>
+
+    <!-- FULL-SCREEN EMERGENCY ALARM OVERLAY WITH LIVE MAPS (Saat HP Mati & Bahaya) -->
+    <div class="alarm-overlay" id="alarmOverlay" role="dialog" aria-modal="true" aria-labelledby="alarmTitle">
+      <!-- ACTIVE EMERGENCY STATE -->
+      <div class="alarm-command-card" id="alarmActiveState">
+        <div class="alarm-left-col">
+          <div class="alarm-badge">🚨 DARURAT BANJIR • SIRINE AKTIF</div>
+          <h1 class="alarm-title" id="alarmTitle">SEGERA EVAKUASI!</h1>
+
+          <div class="alarm-level-box">
+            <span class="alarm-level-val" id="alarmWaterVal">178 cm</span>
+            <span class="alarm-cause-pill" id="alarmCauseText">Penyebab: Penyumbatan Sampah (86%)</span>
+          </div>
+
+          <div class="alarm-nav-card">
+            <div class="alarm-nav-label">TITIK EVAKUASI AMAN TERDEKAT</div>
+            <div class="alarm-shelter-name" id="alarmShelterName">Posko Utama Balai Desa</div>
+            <div class="alarm-dist-row">
+              <div>
+                <span class="dist-big" id="alarmDistRemaining">285 m</span>
+                <span class="dist-hint">tersisa menuju radius aman (≤ <span id="alarmSafeRad">50</span>m)</span>
+              </div>
+              <button class="alarm-walk-sim-btn" id="alarmSimWalkBtn" type="button">🚶 Simulasi Jalan</button>
+            </div>
+            <div class="alarm-progress-track">
+              <div class="alarm-progress-fill" id="alarmWalkProgress" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="alarm-lock-note">
+            🔒 Alarm terkunci otomatis sampai GPS memverifikasi Anda berada di titik aman pada peta.
+          </div>
+
+          <div class="alarm-actions">
+            <button class="btn-snooze" id="snoozeAlarmBtn" type="button">Senyapkan Suara 10 Detik</button>
+            <a
+              class="btn-open-radar"
+              id="alarmGmapsLink"
+              href="https://www.google.com/maps/dir/?api=1&destination=-6.2422,106.9398&travelmode=walking"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Buka Google Maps ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- LIVE EVACUATION MAP RIGHT INSIDE ALARM NOTIFICATION -->
+        <div class="alarm-right-map-col">
+          <div class="alarm-map-header">
+            <span class="alarm-map-title">🗺️ Peta Rute Evakuasi Langsung</span>
+            <div class="alarm-map-switch">
+              <button class="amap-btn active" id="alarmMapVectorBtn" type="button">Rute GPS</button>
+              <button class="amap-btn" id="alarmMapOsmBtn" type="button">Peta Jalan</button>
+            </div>
+          </div>
+
+          <div class="alarm-map-box">
+            <canvas id="alarmMapCanvas" width="540" height="320"></canvas>
+            <iframe
+              id="alarmOsmFrame"
+              class="osm-embed hidden"
+              title="Peta Evakuasi Darurat"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=106.9240%2C-6.2530%2C106.9470%2C-6.2380&amp;layer=mapnik&amp;marker=-6.2458%2C106.9355"
+            ></iframe>
+            <div class="alarm-map-legend">
+              <span><i class="dot red"></i>Zona Banjir</span>
+              <span><i class="dot blue"></i>Posisi Anda</span>
+              <span><i class="dot green"></i>Posko Aman</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAFE ZONE VERIFIED CONFIRMATION STATE -->
+      <div class="alarm-content safe-verified hidden" id="alarmSafeState">
+        <div class="safe-check-circle">✓</div>
+        <div class="alarm-badge safe">GPS TERVERIFIKASI AMAN</div>
+        <h2 class="alarm-title">Anda Telah Tiba di Zona Aman</h2>
+        <p class="safe-desc" id="safeArrivalDesc">
+          Posisi Anda terkonfirmasi di <strong>Posko Utama Balai Desa</strong>. Sirine darurat telah dimatikan otomatis.
+        </p>
+        <button class="btn-safe-dismiss" id="dismissSafeOverlayBtn" type="button">Kembali ke Dashboard</button>
+      </div>
+    </div>
+
+    <!-- SETTINGS MODAL / BOTTOM SHEET (Hanya 1 Tombol Tutup ✕) -->
+    <div class="settings-backdrop" id="settingsBackdrop"></div>
+    <aside class="settings-sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
+      <div class="sheet-drag-area" id="sheetDragArea">
+        <div class="sheet-handle"></div>
+      </div>
+
+      <div class="sheet-header">
+        <div>
+          <h2 class="sheet-title" id="settingsHeading">Pengaturan Aplikasi</h2>
+          <p class="sheet-subtitle">Audio, tema tampilan, sensor AI, dan radar BMKG</p>
+        </div>
+        <button class="sheet-close-btn" id="closeSettingsBtn" type="button" aria-label="Tutup Pengaturan">✕</button>
+      </div>
+
+      <div class="settings-tabs" role="tablist">
+        <button class="s-tab active" type="button" data-stab="audio">🔊 Audio</button>
+        <button class="s-tab" type="button" data-stab="tampilan">🎨 Tampilan</button>
+        <button class="s-tab" type="button" data-stab="sensor">📡 Sensor AI</button>
+        <button class="s-tab" type="button" data-stab="bmkg">🌦️ BMKG</button>
+      </div>
+
+      <div class="settings-body" id="settingsBody">
+        <!-- TAB AUDIO -->
+        <div class="s-panel active" id="spanel-audio">
+          <div class="s-group">
+            <div class="s-row-between">
+              <label class="s-label" for="volumeSlider">Volume Utama Alarm &amp; Beep</label>
+              <span class="s-val-badge" id="volumeValueLabel">85%</span>
+            </div>
+            <input type="range" id="volumeSlider" min="0" max="100" value="85" />
+            <div class="s-btn-row">
+              <button class="s-chip-btn" id="volMuteBtn" type="button">🔇 Mute (0%)</button>
+              <button class="s-chip-btn" id="volMidBtn" type="button">🔉 Sedang (50%)</button>
+              <button class="s-chip-btn" id="volMaxBtn" type="button">🔊 Maksimal (100%)</button>
+            </div>
+          </div>
+
+          <div class="s-group">
+            <div class="s-label">Uji Suara Peringatan</div>
+            <div class="s-btn-row">
+              <button class="s-action-btn" id="testBeepBtn" type="button">🔔 Tes Beep (HP Nyala)</button>
+              <button class="s-action-btn danger" id="testAlarmBtn" type="button">🚨 Tes Sirine (HP Mati)</button>
+            </div>
+          </div>
+
+          <div class="s-group s-row-between">
+            <div>
+              <div class="s-label">Getaran Darurat (Haptic)</div>
+              <div class="s-hint">Getarkan perangkat saat alarm aktif</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="hapticToggle" checked />
+              <span class="slider-round"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- TAB TAMPILAN -->
+        <div class="s-panel" id="spanel-tampilan">
+          <div class="s-group">
+            <div class="s-label">Tema Warna Antarmuka</div>
+            <div class="theme-grid">
+              <button class="theme-card active" type="button" data-theme-val="midnight">
+                <span class="swatch midnight"></span>
+                <span>Midnight Ocean</span>
+              </button>
+              <button class="theme-card" type="button" data-theme-val="daylight">
+                <span class="swatch daylight"></span>
+                <span>Daylight Sky</span>
+              </button>
+              <button class="theme-card" type="button" data-theme-val="emerald">
+                <span class="swatch emerald"></span>
+                <span>Emerald River</span>
+              </button>
+              <button class="theme-card" type="button" data-theme-val="amoled">
+                <span class="swatch amoled"></span>
+                <span>AMOLED Stealth</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="s-group">
+            <div class="s-label">Ukuran Teks (Skala Font)</div>
+            <div class="segment-group" id="fontScaleGroup">
+              <button class="seg-btn" type="button" data-scale-val="small">Kecil</button>
+              <button class="seg-btn active" type="button" data-scale-val="normal">Normal</button>
+              <button class="seg-btn" type="button" data-scale-val="large">Besar</button>
+              <button class="seg-btn" type="button" data-scale-val="xlarge">Ekstra</button>
+            </div>
+          </div>
+
+          <div class="s-group">
+            <div class="s-label">Gaya Huruf (Tipografi)</div>
+            <div class="segment-group" id="fontFamilyGroup">
+              <button class="seg-btn active" type="button" data-font-val="jakarta">Modern Sans</button>
+              <button class="seg-btn" type="button" data-font-val="space">Tech Geometric</button>
+              <button class="seg-btn" type="button" data-font-val="system">System UI</button>
+            </div>
+          </div>
+
+          <div class="s-group">
+            <div class="s-row-between">
+              <div class="s-label">Motion Blur Engine (60fps)</div>
+              <button class="s-mini-trigger" id="testBlurBtn" type="button">⚡ Tes Efek</button>
+            </div>
+            <div class="segment-group" id="blurLevelGroup">
+              <button class="seg-btn" type="button" data-blur-val="off">Off</button>
+              <button class="seg-btn" type="button" data-blur-val="subtle">Halus</button>
+              <button class="seg-btn active" type="button" data-blur-val="cinematic">Sinematik</button>
+              <button class="seg-btn" type="button" data-blur-val="extreme">Ekstrem</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB SENSOR AI -->
+        <div class="s-panel" id="spanel-sensor">
+          <div class="s-group">
+            <div class="s-row-between">
+              <label class="s-label" for="siagaInput">Batas Status SIAGA (cm)</label>
+              <strong id="siagaInputVal">110 cm</strong>
+            </div>
+            <input type="range" id="siagaInput" min="60" max="150" value="110" />
+          </div>
+
+          <div class="s-group">
+            <div class="s-row-between">
+              <label class="s-label" for="bahayaInput">Batas Status BAHAYA (cm)</label>
+              <strong id="bahayaInputVal">150 cm</strong>
+            </div>
+            <input type="range" id="bahayaInput" min="110" max="220" value="150" />
+          </div>
+
+          <div class="s-group">
+            <div class="s-row-between">
+              <label class="s-label" for="geofenceInput">Radius Aman Evakuasi GPS</label>
+              <strong id="geofenceInputVal">50 m</strong>
+            </div>
+            <input type="range" id="geofenceInput" min="20" max="150" step="5" value="50" />
+          </div>
+
+          <div class="s-group">
+            <div class="s-label">Satuan Pengukuran Air</div>
+            <div class="segment-group" id="unitGroup">
+              <button class="seg-btn active" type="button" data-unit-val="cm">Sentimeter (cm)</button>
+              <button class="seg-btn" type="button" data-unit-val="m">Meter (m)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB BMKG -->
+        <div class="s-panel" id="spanel-bmkg">
+          <div class="s-group">
+            <div class="s-label">Sumber Data Cuaca</div>
+            <div class="segment-group" id="bmkgModeGroup">
+              <button class="seg-btn active" type="button" data-bmkg-mode="sim">Mode Simulasi Lomba</button>
+              <button class="seg-btn" type="button" data-bmkg-mode="live">API Terbuka BMKG</button>
+            </div>
+          </div>
+
+          <div class="s-group">
+            <label class="s-label" for="bmkgRegionSelect">Wilayah Pantauan (Kode ADM4)</label>
+            <select class="s-select" id="bmkgRegionSelect">
+              <option value="31.75.07.1002|Pondok Kelapa, Jakarta Timur">Pondok Kelapa, Jakarta Timur (31.75.07.1002)</option>
+              <option value="32.73.05.1001|Braga, Kota Bandung">Braga, Kota Bandung (32.73.05.1001)</option>
+              <option value="35.78.08.1003|Wonokromo, Surabaya">Wonokromo, Surabaya (35.78.08.1003)</option>
+              <option value="33.74.06.1002|Simpang Lima, Semarang">Simpang Lima, Semarang (33.74.06.1002)</option>
+            </select>
+          </div>
+
+          <button class="s-action-btn full" id="syncBmkgBtn" type="button">🔄 Sinkronkan Data BMKG Sekarang</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
