@@ -1,0 +1,3778 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="midnight" data-font="jakarta" data-scale="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070d19" />
+  <title>Aqua Crew — Early Flood Warning &amp; Smart Evacuation System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+/* ==========================================================================
+   AQUA CREW — RESPONSIVE WEBSITE & MOBILE STYLESHEET (V2)
+   ========================================================================== */
+
+:root {
+  --bg-outer: #030712;
+  --bg-app: #070d19;
+  --bg-card: rgba(15, 24, 42, 0.84);
+  --bg-card-elevated: rgba(21, 34, 58, 0.95);
+  --border-card: rgba(148, 163, 184, 0.15);
+  --border-specular: rgba(255, 255, 255, 0.08);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.16);
+  --safe: #10b981;
+  --safe-soft: rgba(16, 185, 129, 0.16);
+  --warn: #f59e0b;
+  --warn-soft: rgba(245, 158, 11, 0.18);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.2);
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-scale: 1;
+  --radius-xl: 22px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* THEMES */
+[data-theme="daylight"] {
+  --bg-outer: #e2e8f0;
+  --bg-app: #f1f5f9;
+  --bg-card: rgba(255, 255, 255, 0.94);
+  --bg-card-elevated: #ffffff;
+  --border-card: rgba(15, 23, 42, 0.1);
+  --border-specular: rgba(255, 255, 255, 0.95);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #0284c7;
+  --accent-soft: rgba(2, 132, 199, 0.12);
+}
+
+[data-theme="emerald"] {
+  --bg-outer: #02120e;
+  --bg-app: #061b16;
+  --bg-card: rgba(11, 37, 31, 0.86);
+  --bg-card-elevated: rgba(16, 51, 43, 0.95);
+  --border-card: rgba(52, 211, 153, 0.18);
+  --text-primary: #ecfdf5;
+  --text-secondary: #a7f3d0;
+  --text-muted: #6ee7b7;
+  --accent: #34d399;
+  --accent-soft: rgba(52, 211, 153, 0.16);
+}
+
+[data-theme="amoled"] {
+  --bg-outer: #000000;
+  --bg-app: #000000;
+  --bg-card: rgba(14, 14, 18, 0.96);
+  --bg-card-elevated: rgba(24, 24, 30, 0.98);
+  --border-card: rgba(255, 255, 255, 0.12);
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent: #38bdf8;
+}
+
+/* FONT FAMILIES & SCALES */
+[data-font="space"] { --font-sans: 'Space Grotesk', sans-serif; }
+[data-font="system"] { --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+
+[data-scale="small"] { --font-scale: 0.92; }
+[data-scale="normal"] { --font-scale: 1; }
+[data-scale="large"] { --font-scale: 1.08; }
+[data-scale="xlarge"] { --font-scale: 1.16; }
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-app);
+  color: var(--text-primary);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* FULL-RESPONSIVE WEBSITE SHELL */
+.app-shell {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  background: var(--bg-app);
+  display: flex;
+  flex-direction: column;
+}
+
+.ambient-glow {
+  position: fixed;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 720px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  transition: background 0.5s ease;
+}
+
+.app-shell.state-warn .ambient-glow {
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.24) 0%, transparent 70%);
+}
+
+.app-shell.state-danger .ambient-glow {
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.3) 0%, transparent 70%);
+}
+
+/* TOP WEBSITE HEADER */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(7, 13, 25, 0.78);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border-card);
+}
+
+[data-theme="daylight"] .app-header {
+  background: rgba(241, 245, 249, 0.85);
+}
+
+.header-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 13px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.32);
+}
+
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-title {
+  font-size: 1.06rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.live-chip {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--safe-soft);
+  color: var(--safe);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+@media (min-width: 640px) {
+  .live-chip { display: inline-flex; }
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulseDot 1.5s infinite;
+}
+
+.brand-sub {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* DESKTOP NAV TABS */
+.desktop-nav {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+}
+
+@media (min-width: 960px) {
+  .desktop-nav {
+    display: inline-flex;
+  }
+}
+
+.d-nav-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s var(--spring);
+}
+
+.d-nav-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.pill-btn,
+.icon-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-card);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s var(--spring), background 0.2s ease, border-color 0.2s ease;
+}
+
+.pill-btn:hover,
+.icon-pill-btn:hover {
+  border-color: var(--accent);
+}
+
+.pill-btn:active,
+.icon-pill-btn:active {
+  transform: scale(0.95);
+}
+
+.audio-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--warn);
+}
+
+.audio-pill.unlocked .audio-dot {
+  background: var(--safe);
+  box-shadow: 0 0 8px var(--safe);
+}
+
+/* MAIN VIEWPORT & RESPONSIVE GRID */
+.app-scroll {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 18px 20px 96px;
+}
+
+@media (min-width: 960px) {
+  .app-scroll {
+    padding: 22px 24px 36px;
+  }
+}
+
+.tab-stage {
+  will-change: filter;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .dashboard-grid {
+    grid-template-columns: 1.12fr 1fr;
+    gap: 20px;
+  }
+
+  .dashboard-grid.single-focus {
+    grid-template-columns: 1fr;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+}
+
+.col-monitor,
+.col-evac {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.col-monitor.active,
+.col-evac.active {
+  display: flex;
+  animation: viewSpringIn 0.35s var(--spring);
+}
+
+@media (min-width: 960px) {
+  .dashboard-grid:not(.single-focus) .col-monitor,
+  .dashboard-grid:not(.single-focus) .col-evac {
+    display: flex;
+  }
+}
+
+@keyframes viewSpringIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sub-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 680px) {
+  .sub-cards-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* BENTO CARDS */
+.bento-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-top-color: var(--border-specular);
+  border-radius: var(--radius-xl);
+  padding: 18px;
+  backdrop-filter: blur(16px);
+  transition: border-color 0.3s ease, transform 0.25s var(--spring);
+}
+
+.card-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.card-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.card-sub {
+  font-size: 0.73rem;
+  color: var(--text-secondary);
+}
+
+.card-title-icon {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.badge-icon {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 4px 7px;
+  border-radius: 8px;
+  letter-spacing: 0.04em;
+}
+
+.badge-icon.ai { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
+.badge-icon.cam { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+.badge-icon.bmkg { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+
+/* STATUS BADGE */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.status-badge.safe { background: var(--safe-soft); color: var(--safe); }
+.status-badge.warn { background: var(--warn-soft); color: var(--warn); }
+.status-badge.danger { background: var(--danger-soft); color: var(--danger); }
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulseDot 1.6s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.75); }
+}
+
+/* HERO CARD */
+.hero-main-grid {
+  display: grid;
+  grid-template-columns: 1fr 144px;
+  align-items: center;
+  gap: 14px;
+}
+
+.metric-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  will-change: filter;
+}
+
+.metric-value {
+  font-family: var(--font-mono);
+  font-size: 3.1rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-unit {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.metric-delta {
+  margin-top: 7px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.threshold-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.mini-pill {
+  font-size: 0.7rem;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.1);
+  color: var(--text-secondary);
+}
+
+.mini-pill strong {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+
+.tank-visual-box {
+  width: 144px;
+  height: 144px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border-card);
+  background: rgba(2, 6, 23, 0.45);
+}
+
+.tank-visual-box canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* AI DIAGNOSIS */
+.confidence-chip {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.diagnosis-headline {
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.diagnosis-desc {
+  font-size: 0.8rem;
+  line-height: 1.52;
+  color: var(--text-secondary);
+  margin-bottom: 13px;
+}
+
+.factor-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.factor-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.73rem;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.factor-label strong {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+
+.progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.15);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s var(--spring);
+}
+
+.progress-fill.trash { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+.progress-fill.rain { background: linear-gradient(90deg, #38bdf8, #3b82f6); }
+
+/* CAMERA FEED */
+.chip-toggle {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-card);
+  background: rgba(148, 163, 184, 0.1);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip-toggle.active {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: #10b981;
+  color: #6ee7b7;
+}
+
+.cam-frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-card);
+  background: #020617;
+  aspect-ratio: 16 / 9;
+}
+
+.cam-frame canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cam-hud-top,
+.cam-hud-bottom {
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  color: #e2e8f0;
+  pointer-events: none;
+}
+
+.cam-hud-top { top: 8px; }
+.cam-hud-bottom { bottom: 8px; opacity: 0.85; }
+
+.rec-pill,
+.hud-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.78);
+}
+
+.rec-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: pulseDot 1s infinite;
+}
+
+/* BMKG WEATHER */
+.source-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--safe-soft);
+  color: var(--safe);
+}
+
+.weather-main-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 11px;
+}
+
+.weather-temp-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.weather-emoji { font-size: 1.9rem; }
+.weather-temp { font-family: var(--font-mono); font-size: 1.4rem; font-weight: 700; }
+.weather-cond { font-size: 0.74rem; color: var(--text-secondary); }
+
+.weather-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.w-stat {
+  padding: 6px 6px;
+  border-radius: 10px;
+  background: rgba(148, 163, 184, 0.08);
+  text-align: center;
+}
+
+.w-stat-label { display: block; font-size: 0.62rem; color: var(--text-secondary); }
+.w-stat-val { font-family: var(--font-mono); font-size: 0.71rem; }
+
+.forecast-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.forecast-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 7px;
+  border-radius: 10px;
+  background: rgba(148, 163, 184, 0.07);
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+}
+
+.forecast-item small {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+
+/* EVACUATION MAP & SHELTERS */
+.map-mode-pills {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.12);
+  gap: 3px;
+}
+
+.map-tab-btn {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.69rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.map-tab-btn.active {
+  background: var(--accent);
+  color: #041322;
+}
+
+.radar-frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-card);
+  background: #040b18;
+  height: 245px;
+  margin-bottom: 12px;
+}
+
+.radar-frame canvas,
+.osm-embed {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.osm-embed.hidden,
+canvas.hidden {
+  display: none;
+}
+
+.radar-overlay-stats {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 5;
+}
+
+.radar-stat-box {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 11px;
+  background: rgba(7, 13, 25, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  backdrop-filter: blur(8px);
+}
+
+.radar-stat-box span {
+  display: block;
+  font-size: 0.62rem;
+  color: #94a3b8;
+}
+
+.radar-stat-box strong {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: #f8fafc;
+}
+
+.gmaps-ext-btn {
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+}
+
+.geofence-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  font-size: 0.75rem;
+  margin-bottom: 11px;
+}
+
+.geofence-banner.warning {
+  background: var(--warn-soft);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.geofence-banner.safe {
+  background: var(--safe-soft);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.gf-text { display: flex; flex-direction: column; gap: 2px; }
+.gf-text span { font-size: 0.69rem; color: var(--text-secondary); }
+
+.shelter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.shelter-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-card);
+  background: rgba(148, 163, 184, 0.06);
+  color: var(--text-primary);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s var(--spring);
+}
+
+.shelter-item:active { transform: scale(0.99); }
+.shelter-item.active { border-color: var(--safe); background: var(--safe-soft); }
+
+.shelter-badge {
+  width: 25px;
+  height: 25px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.shelter-item.active .shelter-badge {
+  background: var(--safe);
+  color: #042f2e;
+}
+
+.shelter-info { flex: 1; min-width: 0; }
+.shelter-name { font-size: 0.81rem; font-weight: 700; }
+.shelter-meta { font-size: 0.68rem; color: var(--text-secondary); }
+.shelter-dist { font-family: var(--font-mono); font-size: 0.79rem; font-weight: 700; color: var(--safe); }
+
+/* SIMULATOR CARD */
+.simulator-card { border-style: dashed; }
+
+.sim-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sim-title { font-size: 0.85rem; font-weight: 700; }
+.sim-sub { font-size: 0.69rem; color: var(--text-secondary); }
+
+.sim-collapse-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-card);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.sim-body {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sim-body.collapsed { display: none; }
+
+.sim-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(148, 163, 184, 0.1);
+}
+
+.mode-opt {
+  padding: 8px 6px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mode-opt.active {
+  background: var(--bg-card-elevated);
+  color: var(--text-primary);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+
+.sim-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}
+
+.sim-label-row strong {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.preset-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+@media (min-width: 600px) {
+  .preset-row {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.preset-btn {
+  padding: 7px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--border-card);
+  background: rgba(148, 163, 184, 0.08);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.69rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.preset-btn.danger {
+  border-color: rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.14);
+  color: #fca5a5;
+}
+
+.sim-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.walk-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.walk-auto-btn {
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: none;
+  background: var(--safe);
+  color: #042f2e;
+  font-family: inherit;
+  font-size: 0.71rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* MOBILE BOTTOM NAVIGATION (Hidden on Desktop >= 960px) */
+.bottom-nav {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  z-index: 35;
+  height: 58px;
+  border-radius: 999px;
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-card);
+  backdrop-filter: blur(20px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 5px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+
+@media (min-width: 960px) {
+  .bottom-nav {
+    display: none;
+  }
+}
+
+.nav-item {
+  position: relative;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.nav-item.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.nav-alert-dot {
+  display: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--danger);
+}
+
+.nav-alert-dot.visible {
+  display: inline-block;
+  animation: pulseDot 1s infinite;
+}
+
+/* HEADS-UP NOTIFICATION BANNER (Saat HP Nyala) */
+.heads-up-banner {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  width: calc(100% - 24px);
+  max-width: 480px;
+  z-index: 65;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: 20px;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  color: #f8fafc;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+  transform: translate(-50%, -150%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.38s var(--spring), opacity 0.25s ease;
+}
+
+.heads-up-banner.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hu-icon { font-size: 1.3rem; }
+.hu-body { flex: 1; min-width: 0; }
+.hu-top { display: flex; justify-content: space-between; font-size: 0.64rem; color: #fca5a5; font-weight: 700; margin-bottom: 2px; }
+.hu-title { font-size: 0.84rem; font-weight: 800; }
+.hu-desc { font-size: 0.73rem; color: #cbd5e1; margin-top: 2px; }
+.hu-close { width: 26px; height: 26px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.12); color: #ffffff; cursor: pointer; }
+
+/* FULL-SCREEN EMERGENCY ALARM OVERLAY WITH LIVE MAPS */
+.alarm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  background: radial-gradient(circle at top, #7f1d1d 0%, #3b0707 60%, #140303 100%);
+  color: #ffffff;
+  padding: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.03);
+  transition: opacity 0.3s ease, transform 0.35s var(--spring);
+}
+
+.alarm-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.alarm-overlay.safe-mode {
+  background: radial-gradient(circle at top, #065f46 0%, #022c22 65%, #01140f 100%);
+}
+
+.alarm-command-card {
+  width: 100%;
+  max-width: 980px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 26px;
+  padding: 18px;
+  backdrop-filter: blur(18px);
+}
+
+@media (min-width: 860px) {
+  .alarm-command-card {
+    grid-template-columns: 1fr 1.15fr;
+    padding: 24px;
+    gap: 22px;
+    align-items: stretch;
+  }
+}
+
+.alarm-command-card.hidden,
+.alarm-content.hidden {
+  display: none;
+}
+
+.alarm-left-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.alarm-badge {
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.42);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.alarm-title {
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.alarm-level-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.alarm-level-val {
+  font-family: var(--font-mono);
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.alarm-cause-pill {
+  font-size: 0.74rem;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.alarm-nav-card {
+  padding: 13px 14px;
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.alarm-nav-label {
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  opacity: 0.8;
+}
+
+.alarm-shelter-name {
+  font-size: 0.98rem;
+  font-weight: 800;
+  margin: 2px 0 8px;
+}
+
+.alarm-dist-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.dist-big {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 800;
+  display: block;
+}
+
+.dist-hint {
+  font-size: 0.67rem;
+  opacity: 0.85;
+}
+
+.alarm-walk-sim-btn {
+  padding: 8px 12px;
+  border-radius: 11px;
+  border: none;
+  background: #10b981;
+  color: #042f2e;
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.alarm-progress-track {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.alarm-progress-fill {
+  height: 100%;
+  background: #34d399;
+  transition: width 0.25s ease;
+}
+
+.alarm-lock-note {
+  font-size: 0.72rem;
+  opacity: 0.9;
+  line-height: 1.4;
+}
+
+.alarm-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.btn-snooze,
+.btn-open-radar,
+.btn-safe-dismiss {
+  padding: 11px 12px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-open-radar,
+.btn-safe-dismiss {
+  background: #ffffff;
+  color: #0f172a;
+  border: none;
+}
+
+/* LIVE MAP INSIDE ALARM OVERLAY */
+.alarm-right-map-col {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.alarm-map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.alarm-map-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.alarm-map-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.38);
+}
+
+.amap-btn {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.amap-btn.active {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.alarm-map-box {
+  position: relative;
+  flex: 1;
+  min-height: 225px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #040b18;
+}
+
+.alarm-map-box canvas,
+.alarm-map-box iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 225px;
+  display: block;
+}
+
+.alarm-map-legend {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  justify-content: space-around;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(4, 11, 24, 0.86);
+  font-size: 0.68rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.alarm-map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.alarm-map-legend .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot.red { background: #ef4444; }
+.dot.blue { background: #38bdf8; }
+.dot.green { background: #10b981; }
+
+/* SAFE ARRIVAL STATE */
+.alarm-content.safe-verified {
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 28px;
+  border-radius: 26px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.safe-check-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #10b981;
+  color: #022c22;
+  font-size: 2rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.safe-desc {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  opacity: 0.94;
+}
+
+/* SETTINGS BOTTOM SHEET (Mobile) & CENTERED MODAL (Desktop) */
+.settings-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(2, 6, 23, 0.68);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.settings-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.settings-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  max-height: 86dvh;
+  background: var(--bg-card-elevated);
+  border-top: 1px solid var(--border-card);
+  border-radius: 28px 28px 0 0;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(105%);
+  transition: transform 0.36s var(--spring), opacity 0.25s ease;
+  box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.settings-sheet.open {
+  transform: translateY(0);
+}
+
+@media (min-width: 768px) {
+  .settings-sheet {
+    left: 50%;
+    right: auto;
+    top: 50%;
+    bottom: auto;
+    width: 100%;
+    max-width: 540px;
+    max-height: 84dvh;
+    border-radius: 26px;
+    border: 1px solid var(--border-card);
+    transform: translate(-50%, -46%) scale(0.96);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .settings-sheet.open {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .sheet-drag-area {
+    display: none;
+  }
+}
+
+.sheet-drag-area {
+  padding: 10px 0 4px;
+  display: flex;
+  justify-content: center;
+  cursor: grab;
+}
+
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.4);
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 22px 12px;
+}
+
+.sheet-title { font-size: 1.06rem; font-weight: 800; }
+.sheet-subtitle { font-size: 0.72rem; color: var(--text-secondary); }
+
+.sheet-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-card);
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.15s var(--spring), background 0.2s ease;
+}
+
+.sheet-close-btn:active { transform: scale(0.9); }
+
+.settings-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 0 20px 12px;
+  border-bottom: 1px solid var(--border-card);
+}
+
+.s-tab {
+  padding: 8px 4px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: rgba(148, 163, 184, 0.08);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.71rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.s-tab.active {
+  background: var(--accent-soft);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: var(--accent);
+}
+
+.settings-body {
+  padding: 16px 22px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.s-panel { display: none; flex-direction: column; gap: 14px; }
+.s-panel.active { display: flex; }
+
+.s-group {
+  padding: 13px 14px;
+  border-radius: 16px;
+  background: rgba(148, 163, 184, 0.07);
+  border: 1px solid var(--border-card);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.s-group.s-row-between {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.s-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.s-label { font-size: 0.78rem; font-weight: 700; }
+.s-hint { font-size: 0.69rem; color: var(--text-secondary); }
+.s-val-badge { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--accent); }
+.s-btn-row { display: flex; flex-wrap: wrap; gap: 7px; }
+
+.s-chip-btn,
+.s-action-btn,
+.s-mini-trigger {
+  padding: 8px 11px;
+  border-radius: 11px;
+  border: 1px solid var(--border-card);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.s-action-btn { flex: 1; }
+.s-action-btn.danger { border-color: rgba(239, 68, 68, 0.4); background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+.s-action-btn.full { width: 100%; }
+
+.theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.theme-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border-card);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.theme-card.active { border-color: var(--accent); background: var(--accent-soft); }
+
+.swatch { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.3); }
+.swatch.midnight { background: #0f172a; }
+.swatch.daylight { background: #f8fafc; }
+.swatch.emerald { background: #064e3b; }
+.swatch.amoled { background: #000000; }
+
+.segment-group {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 5px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.35);
+}
+
+.seg-btn {
+  padding: 7px 4px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.69rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.seg-btn.active { background: var(--accent); color: #041322; }
+
+.s-select {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 11px;
+  border: 1px solid var(--border-card);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.75rem;
+}
+
+.switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider-round { position: absolute; inset: 0; border-radius: 999px; background: rgba(148, 163, 184, 0.3); cursor: pointer; transition: 0.25s; }
+.slider-round::before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; bottom: 3px; border-radius: 50%; background: #ffffff; transition: 0.25s var(--spring); }
+.switch input:checked + .slider-round { background: var(--safe); }
+.switch input:checked + .slider-round::before { transform: translateX(20px); }
+  </style>
+</head>
+<body>
+  <!-- SVG Directional Motion Blur Filters (60fps GPU Accelerated) -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <filter id="mb-vertical" x="-5%" y="-25%" width="110%" height="150%">
+        <feGaussianBlur id="mb-vertical-blur" in="SourceGraphic" stdDeviation="0 0" />
+      </filter>
+      <filter id="mb-horizontal" x="-25%" y="-5%" width="150%" height="110%">
+        <feGaussianBlur id="mb-horizontal-blur" in="SourceGraphic" stdDeviation="0 0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="app-shell" id="appShell">
+    <div class="ambient-glow" id="ambientGlow"></div>
+
+    <!-- HEADS-UP NOTIFICATION BANNER (Saat HP Nyala / Layar Aktif) -->
+    <div class="heads-up-banner" id="headsUpBanner" role="alert" aria-live="assertive">
+      <div class="hu-icon" id="huIcon">⚠️</div>
+      <div class="hu-body">
+        <div class="hu-top">
+          <span class="hu-tag" id="huTag">PERINGATAN BANJIR</span>
+          <span class="hu-time">Baru saja • Bunyi Beep</span>
+        </div>
+        <div class="hu-title" id="huTitle">Ketinggian Air 178 cm — BAHAYA</div>
+        <div class="hu-desc" id="huDesc">Penyumbatan sampah terdeteksi. Segera menepi ke Posko Balai Desa.</div>
+      </div>
+      <button class="hu-close" id="huCloseBtn" type="button" aria-label="Tutup notifikasi">✕</button>
+    </div>
+
+    <!-- TOP WEBSITE NAVIGATION HEADER -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+              <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title-row">
+              <span class="brand-title">Aqua Crew</span>
+              <span class="live-chip"><span class="live-dot"></span>LIVE TELEMETRY</span>
+            </div>
+            <div class="brand-sub" id="stationSubtitle">Pos Pantau Cipinang • Pondok Kelapa, Jakarta Timur</div>
+          </div>
+        </div>
+
+        <!-- DESKTOP NAVIGATION TABS -->
+        <nav class="desktop-nav" aria-label="Navigasi Website">
+          <button class="d-nav-btn active" type="button" data-dtab="all">Dashboard Lengkap</button>
+          <button class="d-nav-btn" type="button" data-dtab="monitor">Monitor Sensor</button>
+          <button class="d-nav-btn" type="button" data-dtab="evakuasi">
+            Peta Evakuasi
+            <span class="nav-alert-dot" id="desktopEvacDot"></span>
+          </button>
+        </nav>
+
+        <div class="header-actions">
+          <button class="pill-btn audio-pill" id="audioUnlockBtn" type="button" title="Aktifkan Sistem Audio Alarm">
+            <span class="audio-dot" id="audioDot"></span>
+            <span id="audioBtnLabel">Aktifkan Suara</span>
+          </button>
+          <button class="icon-pill-btn" id="openSettingsBtn" type="button" aria-label="Buka Pengaturan">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span>Settings</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN SCROLLABLE CONTENT -->
+    <main class="app-scroll" id="appScroll">
+      <div class="tab-stage" id="tabStage">
+        <div class="dashboard-grid" id="dashboardGrid">
+          <!-- COLUMN 1: TELEMETRY, AI DIAGNOSIS, CAMERA & WEATHER -->
+          <section class="col-monitor tab-view active" id="viewMonitor" aria-label="Monitor Sensor dan Cuaca">
+            <!-- HERO TELEMETRY CARD -->
+            <article class="bento-card hero-card" id="heroCard">
+              <div class="card-top-row">
+                <span class="eyebrow">KETINGGIAN MUKA AIR REAL-TIME</span>
+                <span class="status-badge safe" id="statusBadge">
+                  <span class="pulse-dot"></span>
+                  <span id="statusText">AMAN</span>
+                </span>
+              </div>
+
+              <div class="hero-main-grid">
+                <div class="hero-metrics">
+                  <div class="metric-readout" id="metricReadout">
+                    <span class="metric-value" id="waterValueDisplay">45</span>
+                    <span class="metric-unit" id="waterUnitDisplay">cm</span>
+                  </div>
+                  <div class="metric-delta" id="waterDeltaText">Stabil • 0.0 cm/mnt</div>
+                  <div class="threshold-pills">
+                    <span class="mini-pill">Siaga: <strong id="siagaLabel">110 cm</strong></span>
+                    <span class="mini-pill">Bahaya: <strong id="bahayaLabel">150 cm</strong></span>
+                  </div>
+                </div>
+
+                <div class="tank-visual-box">
+                  <canvas id="waterCanvas" width="160" height="150"></canvas>
+                </div>
+              </div>
+            </article>
+
+            <!-- AI ROOT-CAUSE DIAGNOSIS CARD -->
+            <article class="bento-card diagnosis-card" id="diagnosisCard">
+              <div class="card-top-row">
+                <div class="card-title-icon">
+                  <span class="badge-icon ai">AI</span>
+                  <span class="card-title">Analisis Penyebab Kenaikan Air</span>
+                </div>
+                <span class="confidence-chip" id="diagnosisConfidence">Akurasi 97%</span>
+              </div>
+              <div class="diagnosis-headline" id="diagnosisHeadline">Kondisi Aliran Normal &amp; Lancar</div>
+              <p class="diagnosis-desc" id="diagnosisDesc">
+                Sensor ultrasonik, kamera deteksi sampah, dan radar cuaca BMKG menunjukkan aliran sungai terkendali tanpa hambatan.
+              </p>
+              <div class="factor-bars">
+                <div class="factor-item">
+                  <div class="factor-label">
+                    <span>Faktor Sampah (Kamera AI)</span>
+                    <strong id="factorTrashPct">12%</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill trash" id="factorTrashBar" style="width: 12%"></div></div>
+                </div>
+                <div class="factor-item">
+                  <div class="factor-label">
+                    <span>Faktor Curah Hujan (BMKG)</span>
+                    <strong id="factorRainPct">15%</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill rain" id="factorRainBar" style="width: 15%"></div></div>
+                </div>
+              </div>
+            </article>
+
+            <!-- SUB-GRID ON DESKTOP: CAMERA + BMKG -->
+            <div class="sub-cards-grid">
+              <!-- ESP32-CAM AI TRASH DETECTION CARD -->
+              <article class="bento-card cam-card">
+                <div class="card-top-row">
+                  <div class="card-title-icon">
+                    <span class="badge-icon cam">CAM</span>
+                    <div>
+                      <div class="card-title">Kamera AI Deteksi Sampah</div>
+                      <div class="card-sub">ESP32-CAM Edge Vision</div>
+                    </div>
+                  </div>
+                  <button class="chip-toggle" id="nightVisionBtn" type="button">IR Malam</button>
+                </div>
+
+                <div class="cam-frame">
+                  <canvas id="camCanvas" width="420" height="200"></canvas>
+                  <div class="cam-hud-top">
+                    <span class="rec-pill"><span class="rec-dot"></span> LIVE AI</span>
+                    <span class="hud-meta" id="camHudMeta">Objek: 1 • Kepadatan 12%</span>
+                  </div>
+                  <div class="cam-hud-bottom">
+                    <span id="camModelTag">YOLOv8-Nano</span>
+                    <span id="camTimestamp">19:07:00 WIB</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- BMKG WEATHER TELEMETRY CARD -->
+              <article class="bento-card bmkg-card">
+                <div class="card-top-row">
+                  <div class="card-title-icon">
+                    <span class="badge-icon bmkg">BMKG</span>
+                    <div>
+                      <div class="card-title">Cuaca &amp; Curah Hujan</div>
+                      <div class="card-sub" id="bmkgRegionLabel">Pondok Kelapa, Jakarta Timur</div>
+                    </div>
+                  </div>
+                  <span class="source-pill" id="bmkgSourceBadge">Simulasi</span>
+                </div>
+
+                <div class="weather-main-row">
+                  <div class="weather-temp-group">
+                    <span class="weather-emoji" id="weatherEmoji">⛅</span>
+                    <div>
+                      <div class="weather-temp" id="weatherTemp">29°C</div>
+                      <div class="weather-cond" id="weatherCond">Berawan Tebal</div>
+                    </div>
+                  </div>
+                  <div class="weather-stats-grid">
+                    <div class="w-stat">
+                      <span class="w-stat-label">Hujan</span>
+                      <strong class="w-stat-val" id="weatherRainVal">4 mm/j</strong>
+                    </div>
+                    <div class="w-stat">
+                      <span class="w-stat-label">Lembap</span>
+                      <strong class="w-stat-val" id="weatherHumidity">78%</strong>
+                    </div>
+                    <div class="w-stat">
+                      <span class="w-stat-label">Angin</span>
+                      <strong class="w-stat-val" id="weatherWind">12 km/j</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="forecast-strip" id="forecastStrip">
+                  <div class="forecast-item">
+                    <span>+1 Jam</span>
+                    <strong>⛅</strong>
+                    <small id="fc1">6 mm/j</small>
+                  </div>
+                  <div class="forecast-item">
+                    <span>+2 Jam</span>
+                    <strong>🌦️</strong>
+                    <small id="fc2">10 mm/j</small>
+                  </div>
+                  <div class="forecast-item">
+                    <span>+3 Jam</span>
+                    <strong>🌧️</strong>
+                    <small id="fc3">14 mm/j</small>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- COLUMN 2: EVACUATION MAP, SHELTERS & SIMULATOR -->
+          <section class="col-evac tab-view" id="viewEvakuasi" aria-label="Peta Navigasi Evakuasi GPS">
+            <article class="bento-card radar-card">
+              <div class="card-top-row">
+                <div>
+                  <div class="card-title">Peta Navigasi Evakuasi &amp; Geofence GPS</div>
+                  <div class="card-sub">Alarm HP mati terkunci sampai Anda tiba di titik aman</div>
+                </div>
+                <div class="map-mode-pills">
+                  <button class="map-tab-btn active" id="mainMapVectorBtn" type="button">Peta Rute</button>
+                  <button class="map-tab-btn" id="mainMapOsmBtn" type="button">Peta Jalan</button>
+                </div>
+              </div>
+
+              <div class="radar-frame" id="mainRadarContainer">
+                <canvas id="radarCanvas" width="520" height="250"></canvas>
+                <iframe
+                  id="mainOsmFrame"
+                  class="osm-embed hidden"
+                  title="Peta Wilayah Pondok Kelapa"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  src="https://www.openstreetmap.org/export/embed.html?bbox=106.9240%2C-6.2530%2C106.9470%2C-6.2380&amp;layer=mapnik&amp;marker=-6.2458%2C106.9355"
+                ></iframe>
+                <div class="radar-overlay-stats">
+                  <div class="radar-stat-box">
+                    <span>Jarak ke Titik Aman</span>
+                    <strong id="evacDistanceText">285 m</strong>
+                  </div>
+                  <div class="radar-stat-box">
+                    <span>Estimasi Jalan Kaki</span>
+                    <strong id="evacEtaText">4 mnt</strong>
+                  </div>
+                  <a
+                    class="gmaps-ext-btn"
+                    id="mainGmapsLink"
+                    href="https://www.google.com/maps/dir/?api=1&destination=-6.2422,106.9398&travelmode=walking"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Google Maps ↗
+                  </a>
+                </div>
+              </div>
+
+              <div class="geofence-banner warning" id="geofenceBanner">
+                <span class="gf-icon" id="gfIcon">📍</span>
+                <div class="gf-text">
+                  <strong id="gfTitle">Posisi: Area Bantaran Sungai (Rawan)</strong>
+                  <span id="gfSub">Radius verifikasi aman: ≤ <span id="gfRadiusLabel">50</span> meter dari titik evakuasi</span>
+                </div>
+              </div>
+
+              <div class="shelter-list" id="shelterList">
+                <button class="shelter-item active" type="button" data-shelter="0">
+                  <div class="shelter-badge">1</div>
+                  <div class="shelter-info">
+                    <div class="shelter-name">Posko Utama Balai Desa</div>
+                    <div class="shelter-meta">Elevasi +14m dpl • Kapasitas 250 orang</div>
+                  </div>
+                  <div class="shelter-dist" id="shelterDist0">285 m</div>
+                </button>
+
+                <button class="shelter-item" type="button" data-shelter="1">
+                  <div class="shelter-badge">2</div>
+                  <div class="shelter-info">
+                    <div class="shelter-name">Masjid Al-Ikhlas Lantai 2</div>
+                    <div class="shelter-meta">Elevasi +11m dpl • Kapasitas 180 orang</div>
+                  </div>
+                  <div class="shelter-dist" id="shelterDist1">410 m</div>
+                </button>
+
+                <button class="shelter-item" type="button" data-shelter="2">
+                  <div class="shelter-badge">3</div>
+                  <div class="shelter-info">
+                    <div class="shelter-name">SDN 01 Bukit Tinggi</div>
+                    <div class="shelter-meta">Elevasi +18m dpl • Kapasitas 400 orang</div>
+                  </div>
+                  <div class="shelter-dist" id="shelterDist2">620 m</div>
+                </button>
+              </div>
+            </article>
+
+            <!-- SIMULATOR DEMO LOMBA -->
+            <section class="bento-card simulator-card" aria-label="Panel Simulator Demo Lomba">
+              <div class="sim-header">
+                <div>
+                  <div class="sim-title">🎛️ Simulator Sensor &amp; Demo Presentasi</div>
+                  <div class="sim-sub">Uji notifikasi HP Nyala vs Alarm + Maps HP Mati</div>
+                </div>
+                <button class="sim-collapse-btn" id="toggleSimBtn" type="button">Sembunyikan</button>
+              </div>
+
+              <div class="sim-body" id="simBody">
+                <div class="sim-mode-switch">
+                  <button class="mode-opt active" id="modePhoneOnBtn" type="button">📱 HP Nyala (Notif + Beep)</button>
+                  <button class="mode-opt" id="modePhoneOffBtn" type="button">🔒 HP Mati (Alarm + Maps)</button>
+                </div>
+
+                <div class="sim-control">
+                  <div class="sim-label-row">
+                    <span>Ketinggian Air (Ultrasonik)</span>
+                    <strong id="simWaterVal">45 cm</strong>
+                  </div>
+                  <input type="range" id="simWaterSlider" min="10" max="240" value="45" />
+                  <div class="preset-row">
+                    <button class="preset-btn" type="button" data-water="45" data-trash="12" data-rain="4">Normal 45cm</button>
+                    <button class="preset-btn" type="button" data-water="125" data-trash="48" data-rain="22">Siaga 125cm</button>
+                    <button class="preset-btn danger" type="button" data-water="178" data-trash="86" data-rain="12">Bahaya Sampah</button>
+                    <button class="preset-btn danger" type="button" data-water="185" data-trash="18" data-rain="78">Bahaya Hujan</button>
+                  </div>
+                </div>
+
+                <div class="sim-grid-2">
+                  <div class="sim-control">
+                    <div class="sim-label-row">
+                      <span>Sampah AI</span>
+                      <strong id="simTrashVal">12%</strong>
+                    </div>
+                    <input type="range" id="simTrashSlider" min="0" max="100" value="12" />
+                  </div>
+                  <div class="sim-control">
+                    <div class="sim-label-row">
+                      <span>Hujan BMKG</span>
+                      <strong id="simRainVal">4 mm/j</strong>
+                    </div>
+                    <input type="range" id="simRainSlider" min="0" max="100" value="4" />
+                  </div>
+                </div>
+
+                <div class="sim-control">
+                  <div class="sim-label-row">
+                    <span>Simulasi Perjalanan GPS ke Zona Aman</span>
+                    <strong id="simWalkVal">0% (Zona Rawan)</strong>
+                  </div>
+                  <div class="walk-row">
+                    <input type="range" id="simWalkSlider" min="0" max="100" value="0" />
+                    <button class="walk-auto-btn" id="autoWalkBtn" type="button">🚶 Jalan Aman</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- MOBILE BOTTOM NAVIGATION BAR -->
+    <nav class="bottom-nav" aria-label="Navigasi Mobile">
+      <button class="nav-item active" id="navMonitorBtn" type="button" data-tab="monitor">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+        </svg>
+        <span>Monitor</span>
+      </button>
+      <button class="nav-item" id="navEvakuasiBtn" type="button" data-tab="evakuasi">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="3 11 22 2 13 21 11 13 3 11" />
+        </svg>
+        <span>Evakuasi &amp; Maps</span>
+        <span class="nav-alert-dot" id="evacNavDot"></span>
+      </button>
+    </nav>
+
+    <!-- FULL-SCREEN EMERGENCY ALARM OVERLAY WITH LIVE MAPS (Saat HP Mati & Bahaya) -->
+    <div class="alarm-overlay" id="alarmOverlay" role="dialog" aria-modal="true" aria-labelledby="alarmTitle">
+      <!-- ACTIVE EMERGENCY STATE -->
+      <div class="alarm-command-card" id="alarmActiveState">
+        <div class="alarm-left-col">
+          <div class="alarm-badge">🚨 DARURAT BANJIR • SIRINE AKTIF</div>
+          <h1 class="alarm-title" id="alarmTitle">SEGERA EVAKUASI!</h1>
+
+          <div class="alarm-level-box">
+            <span class="alarm-level-val" id="alarmWaterVal">178 cm</span>
+            <span class="alarm-cause-pill" id="alarmCauseText">Penyebab: Penyumbatan Sampah (86%)</span>
+          </div>
+
+          <div class="alarm-nav-card">
+            <div class="alarm-nav-label">TITIK EVAKUASI AMAN TERDEKAT</div>
+            <div class="alarm-shelter-name" id="alarmShelterName">Posko Utama Balai Desa</div>
+            <div class="alarm-dist-row">
+              <div>
+                <span class="dist-big" id="alarmDistRemaining">285 m</span>
+                <span class="dist-hint">tersisa menuju radius aman (≤ <span id="alarmSafeRad">50</span>m)</span>
+              </div>
+              <button class="alarm-walk-sim-btn" id="alarmSimWalkBtn" type="button">🚶 Simulasi Jalan</button>
+            </div>
+            <div class="alarm-progress-track">
+              <div class="alarm-progress-fill" id="alarmWalkProgress" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="alarm-lock-note">
+            🔒 Alarm terkunci otomatis sampai GPS memverifikasi Anda berada di titik aman pada peta.
+          </div>
+
+          <div class="alarm-actions">
+            <button class="btn-snooze" id="snoozeAlarmBtn" type="button">Senyapkan Suara 10 Detik</button>
+            <a
+              class="btn-open-radar"
+              id="alarmGmapsLink"
+              href="https://www.google.com/maps/dir/?api=1&destination=-6.2422,106.9398&travelmode=walking"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Buka Google Maps ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- LIVE EVACUATION MAP RIGHT INSIDE ALARM NOTIFICATION -->
+        <div class="alarm-right-map-col">
+          <div class="alarm-map-header">
+            <span class="alarm-map-title">🗺️ Peta Rute Evakuasi Langsung</span>
+            <div class="alarm-map-switch">
+              <button class="amap-btn active" id="alarmMapVectorBtn" type="button">Rute GPS</button>
+              <button class="amap-btn" id="alarmMapOsmBtn" type="button">Peta Jalan</button>
+            </div>
+          </div>
+
+          <div class="alarm-map-box">
+            <canvas id="alarmMapCanvas" width="540" height="320"></canvas>
+            <iframe
+              id="alarmOsmFrame"
+              class="osm-embed hidden"
+              title="Peta Evakuasi Darurat"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=106.9240%2C-6.2530%2C106.9470%2C-6.2380&amp;layer=mapnik&amp;marker=-6.2458%2C106.9355"
+            ></iframe>
+            <div class="alarm-map-legend">
+              <span><i class="dot red"></i>Zona Banjir</span>
+              <span><i class="dot blue"></i>Posisi Anda</span>
+              <span><i class="dot green"></i>Posko Aman</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAFE ZONE VERIFIED CONFIRMATION STATE -->
+      <div class="alarm-content safe-verified hidden" id="alarmSafeState">
+        <div class="safe-check-circle">✓</div>
+        <div class="alarm-badge safe">GPS TERVERIFIKASI AMAN</div>
+        <h2 class="alarm-title">Anda Telah Tiba di Zona Aman</h2>
+        <p class="safe-desc" id="safeArrivalDesc">
+          Posisi Anda terkonfirmasi di <strong>Posko Utama Balai Desa</strong>. Sirine darurat telah dimatikan otomatis.
+        </p>
+        <button class="btn-safe-dismiss" id="dismissSafeOverlayBtn" type="button">Kembali ke Dashboard</button>
+      </div>
+    </div>
+
+    <!-- SETTINGS MODAL / BOTTOM SHEET (Hanya 1 Tombol Tutup ✕) -->
+    <div class="settings-backdrop" id="settingsBackdrop"></div>
+    <aside class="settings-sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
+      <div class="sheet-drag-area" id="sheetDragArea">
+        <div class="sheet-handle"></div>
+      </div>
+
+      <div class="sheet-header">
+        <div>
+          <h2 class="sheet-title" id="settingsHeading">Pengaturan Aplikasi</h2>
+          <p class="sheet-subtitle">Audio, tema tampilan, sensor AI, dan radar BMKG</p>
+        </div>
+        <button class="sheet-close-btn" id="closeSettingsBtn" type="button" aria-label="Tutup Pengaturan">✕</button>
+      </div>
+
+      <div class="settings-tabs" role="tablist">
+        <button class="s-tab active" type="button" data-stab="audio">🔊 Audio</button>
+        <button class="s-tab" type="button" data-stab="tampilan">🎨 Tampilan</button>
+        <button class="s-tab" type="button" data-stab="sensor">📡 Sensor AI</button>
+        <button class="s-tab" type="button" data-stab="bmkg">🌦️ BMKG</button>
+      </div>
+
+      <div class="settings-body" id="settingsBody">
+        <!-- TAB AUDIO -->
+        <div class="s-panel active" id="spanel-audio">
+          <div class="s-group">
+            <div class="s-row-between">
+              <label class="s-label" for="volumeSlider">Volume Utama Alarm &amp; Beep</label>
+              <span class="s-val-badge" id="volumeValueLabel">85%</span>
+            </div>
+            <input type="range" id="volumeSlider" min="0" max="100" value="85" />
+            <div class="s-btn-row">
+              <button class="s-chip-btn" id="volMuteBtn" type="button">🔇 Mute (0%)</button>
+              <button class="s-chip-btn" id="volMidBtn" type="button">🔉 Sedang (50%)</button>
+              <button class="s-chip-btn" id="volMaxBtn" type="button">🔊 Maksimal (100%)</button>
+            </div>
+          </div>
+
+          <div class="s-group">
+            <div class="s-label">Uji Suara Peringatan</div>
+            <div class="s-btn-row">
+              <button class="s-action-btn" id="testBeepBtn" type="button">🔔 Tes Beep (HP Nyala)</button>
+              <button class="s-action-btn danger" id="testAlarmBtn" type="button">🚨 Tes Sirine (HP Mati)</button>
+            </div>
+          </div>
+
+          <div class="s-group s-row-between">
+            <div>
+              <div class="s-label">Getaran Darurat (Haptic)</div>
+              <div class="s-hint">Getarkan perangkat saat alarm aktif</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="hapticToggle" checked />
+              <span class="slider-round"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- TAB TAMPILAN -->
+        <div class="s-panel" id="spanel-tampilan">
+          <div class="s-group">
+            <div class="s-label">Tema Warna Antarmuka</div>
+            <div class="theme-grid">
+              <button class="theme-card active" type="button" data-theme-val="midnight">
+                <span class="swatch midnight"></span>
+                <span>Midnight Ocean</span>
+              </button>
+              <button class="theme-card" type="button" data-theme-val="daylight">
+                <span class="swatch daylight"></span>
+                <span>Daylight Sky</span>
+              </button>
+              <button class="theme-card" type="button" data-theme-val="emerald">
+                <span class="swatch emerald"></span>
+                <span>Emerald River</span>
+              </button>
+              <button class="theme-card" type="button" data-theme-val="amoled">
+                <span class="swatch amoled"></span>
+                <span>AMOLED Stealth</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="s-group">
+            <div class="s-label">Ukuran Teks (Skala Font)</div>
+            <div class="segment-group" id="fontScaleGroup">
+              <button class="seg-btn" type="button" data-scale-val="small">Kecil</button>
+              <button class="seg-btn active" type="button" data-scale-val="normal">Normal</button>
+              <button class="seg-btn" type="button" data-scale-val="large">Besar</button>
+              <button class="seg-btn" type="button" data-scale-val="xlarge">Ekstra</button>
+            </div>
+          </div>
+
+          <div class="s-group">
+            <div class="s-label">Gaya Huruf (Tipografi)</div>
+            <div class="segment-group" id="fontFamilyGroup">
+              <button class="seg-btn active" type="button" data-font-val="jakarta">Modern Sans</button>
+              <button class="seg-btn" type="button" data-font-val="space">Tech Geometric</button>
+              <button class="seg-btn" type="button" data-font-val="system">System UI</button>
+            </div>
+          </div>
+
+          <div class="s-group">
+            <div class="s-row-between">
+              <div class="s-label">Motion Blur Engine (60fps)</div>
+              <button class="s-mini-trigger" id="testBlurBtn" type="button">⚡ Tes Efek</button>
+            </div>
+            <div class="segment-group" id="blurLevelGroup">
+              <button class="seg-btn" type="button" data-blur-val="off">Off</button>
+              <button class="seg-btn" type="button" data-blur-val="subtle">Halus</button>
+              <button class="seg-btn active" type="button" data-blur-val="cinematic">Sinematik</button>
+              <button class="seg-btn" type="button" data-blur-val="extreme">Ekstrem</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB SENSOR AI -->
+        <div class="s-panel" id="spanel-sensor">
+          <div class="s-group">
+            <div class="s-row-between">
+              <label class="s-label" for="siagaInput">Batas Status SIAGA (cm)</label>
+              <strong id="siagaInputVal">110 cm</strong>
+            </div>
+            <input type="range" id="siagaInput" min="60" max="150" value="110" />
+          </div>
+
+          <div class="s-group">
+            <div class="s-row-between">
+              <label class="s-label" for="bahayaInput">Batas Status BAHAYA (cm)</label>
+              <strong id="bahayaInputVal">150 cm</strong>
+            </div>
+            <input type="range" id="bahayaInput" min="110" max="220" value="150" />
+          </div>
+
+          <div class="s-group">
+            <div class="s-row-between">
+              <label class="s-label" for="geofenceInput">Radius Aman Evakuasi GPS</label>
+              <strong id="geofenceInputVal">50 m</strong>
+            </div>
+            <input type="range" id="geofenceInput" min="20" max="150" step="5" value="50" />
+          </div>
+
+          <div class="s-group">
+            <div class="s-label">Satuan Pengukuran Air</div>
+            <div class="segment-group" id="unitGroup">
+              <button class="seg-btn active" type="button" data-unit-val="cm">Sentimeter (cm)</button>
+              <button class="seg-btn" type="button" data-unit-val="m">Meter (m)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB BMKG -->
+        <div class="s-panel" id="spanel-bmkg">
+          <div class="s-group">
+            <div class="s-label">Sumber Data Cuaca</div>
+            <div class="segment-group" id="bmkgModeGroup">
+              <button class="seg-btn active" type="button" data-bmkg-mode="sim">Mode Simulasi Lomba</button>
+              <button class="seg-btn" type="button" data-bmkg-mode="live">API Terbuka BMKG</button>
+            </div>
+          </div>
+
+          <div class="s-group">
+            <label class="s-label" for="bmkgRegionSelect">Wilayah Pantauan (Kode ADM4)</label>
+            <select class="s-select" id="bmkgRegionSelect">
+              <option value="31.75.07.1002|Pondok Kelapa, Jakarta Timur">Pondok Kelapa, Jakarta Timur (31.75.07.1002)</option>
+              <option value="32.73.05.1001|Braga, Kota Bandung">Braga, Kota Bandung (32.73.05.1001)</option>
+              <option value="35.78.08.1003|Wonokromo, Surabaya">Wonokromo, Surabaya (35.78.08.1003)</option>
+              <option value="33.74.06.1002|Simpang Lima, Semarang">Simpang Lima, Semarang (33.74.06.1002)</option>
+            </select>
+          </div>
+
+          <button class="s-action-btn full" id="syncBmkgBtn" type="button">🔄 Sinkronkan Data BMKG Sekarang</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+/* ==========================================================================
+   AQUA CREW — RESPONSIVE WEBSITE & LIVE EVACUATION MAP ENGINE (V2)
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'aqua_crew_settings_v6';
+
+  const DEFAULT_CONFIG = {
+    volume: 85,
+    haptic: true,
+    theme: 'midnight',
+    fontScale: 'normal',
+    fontFamily: 'jakarta',
+    blurLevel: 'cinematic',
+    siagaThreshold: 110,
+    bahayaThreshold: 150,
+    safeRadius: 50,
+    unit: 'cm',
+    bmkgMode: 'sim',
+    bmkgRegion: '31.75.07.1002|Pondok Kelapa, Jakarta Timur'
+  };
+
+  function loadConfig() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return { ...DEFAULT_CONFIG };
+      const parsed = JSON.parse(raw);
+      return {
+        ...DEFAULT_CONFIG,
+        ...parsed,
+        volume: Number.isFinite(Number(parsed.volume)) ? Math.min(100, Math.max(0, Number(parsed.volume))) : 85,
+        siagaThreshold: Number.isFinite(Number(parsed.siagaThreshold)) ? Number(parsed.siagaThreshold) : 110,
+        bahayaThreshold: Number.isFinite(Number(parsed.bahayaThreshold)) ? Number(parsed.bahayaThreshold) : 150,
+        safeRadius: Number.isFinite(Number(parsed.safeRadius)) ? Number(parsed.safeRadius) : 50
+      };
+    } catch {
+      return { ...DEFAULT_CONFIG };
+    }
+  }
+
+  const config = loadConfig();
+  function saveConfig() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  // APPLICATION STATE
+  const state = {
+    activeMobileTab: 'monitor',
+    activeDesktopTab: 'all', // 'all' | 'monitor' | 'evakuasi'
+    waterLevel: 45,
+    prevWaterLevel: 45,
+    trashPercent: 12,
+    rainMm: 4,
+    phoneMode: 'on', // 'on' (Notif + Beep) | 'off' (Full Screen Alarm + Live Map)
+    nightVision: false,
+    walkProgress: 0, // 0..100
+    selectedShelter: 0,
+    safeVerified: false,
+    snoozedUntil: 0,
+    lastThreat: 'safe',
+    settingsOpen: false
+  };
+
+  const SHELTERS = [
+    {
+      name: 'Posko Utama Balai Desa',
+      startDist: 285,
+      elev: '+14m',
+      x: 0.77,
+      y: 0.24,
+      lat: -6.2422,
+      lng: 106.9398
+    },
+    {
+      name: 'Masjid Al-Ikhlas Lantai 2',
+      startDist: 410,
+      elev: '+11m',
+      x: 0.23,
+      y: 0.26,
+      lat: -6.2435,
+      lng: 106.9312
+    },
+    {
+      name: 'SDN 01 Bukit Tinggi',
+      startDist: 620,
+      elev: '+18m',
+      x: 0.81,
+      y: 0.72,
+      lat: -6.2491,
+      lng: 106.9415
+    }
+  ];
+
+  const timers = {
+    sirenInterval: null,
+    bannerTimeout: null,
+    walkInterval: null,
+    clockInterval: null
+  };
+
+  // DOM REFERENCES
+  const el = {
+    appShell: document.getElementById('appShell'),
+    tabStage: document.getElementById('tabStage'),
+    dashboardGrid: document.getElementById('dashboardGrid'),
+    viewMonitor: document.getElementById('viewMonitor'),
+    viewEvakuasi: document.getElementById('viewEvakuasi'),
+    navMonitorBtn: document.getElementById('navMonitorBtn'),
+    navEvakuasiBtn: document.getElementById('navEvakuasiBtn'),
+    evacNavDot: document.getElementById('evacNavDot'),
+    desktopEvacDot: document.getElementById('desktopEvacDot'),
+
+    audioUnlockBtn: document.getElementById('audioUnlockBtn'),
+    audioBtnLabel: document.getElementById('audioBtnLabel'),
+    statusBadge: document.getElementById('statusBadge'),
+    statusText: document.getElementById('statusText'),
+    metricReadout: document.getElementById('metricReadout'),
+    waterValueDisplay: document.getElementById('waterValueDisplay'),
+    waterUnitDisplay: document.getElementById('waterUnitDisplay'),
+    waterDeltaText: document.getElementById('waterDeltaText'),
+    siagaLabel: document.getElementById('siagaLabel'),
+    bahayaLabel: document.getElementById('bahayaLabel'),
+
+    diagnosisHeadline: document.getElementById('diagnosisHeadline'),
+    diagnosisDesc: document.getElementById('diagnosisDesc'),
+    diagnosisConfidence: document.getElementById('diagnosisConfidence'),
+    factorTrashPct: document.getElementById('factorTrashPct'),
+    factorTrashBar: document.getElementById('factorTrashBar'),
+    factorRainPct: document.getElementById('factorRainPct'),
+    factorRainBar: document.getElementById('factorRainBar'),
+
+    nightVisionBtn: document.getElementById('nightVisionBtn'),
+    camHudMeta: document.getElementById('camHudMeta'),
+    camTimestamp: document.getElementById('camTimestamp'),
+
+    bmkgRegionLabel: document.getElementById('bmkgRegionLabel'),
+    bmkgSourceBadge: document.getElementById('bmkgSourceBadge'),
+    weatherEmoji: document.getElementById('weatherEmoji'),
+    weatherTemp: document.getElementById('weatherTemp'),
+    weatherCond: document.getElementById('weatherCond'),
+    weatherRainVal: document.getElementById('weatherRainVal'),
+    weatherHumidity: document.getElementById('weatherHumidity'),
+    weatherWind: document.getElementById('weatherWind'),
+    fc1: document.getElementById('fc1'),
+    fc2: document.getElementById('fc2'),
+    fc3: document.getElementById('fc3'),
+
+    evacDistanceText: document.getElementById('evacDistanceText'),
+    evacEtaText: document.getElementById('evacEtaText'),
+    geofenceBanner: document.getElementById('geofenceBanner'),
+    gfIcon: document.getElementById('gfIcon'),
+    gfTitle: document.getElementById('gfTitle'),
+    gfRadiusLabel: document.getElementById('gfRadiusLabel'),
+    mainGmapsLink: document.getElementById('mainGmapsLink'),
+
+    // Map View Toggles
+    mainMapVectorBtn: document.getElementById('mainMapVectorBtn'),
+    mainMapOsmBtn: document.getElementById('mainMapOsmBtn'),
+    mainOsmFrame: document.getElementById('mainOsmFrame'),
+    alarmMapVectorBtn: document.getElementById('alarmMapVectorBtn'),
+    alarmMapOsmBtn: document.getElementById('alarmMapOsmBtn'),
+    alarmOsmFrame: document.getElementById('alarmOsmFrame'),
+
+    // Simulator
+    toggleSimBtn: document.getElementById('toggleSimBtn'),
+    simBody: document.getElementById('simBody'),
+    modePhoneOnBtn: document.getElementById('modePhoneOnBtn'),
+    modePhoneOffBtn: document.getElementById('modePhoneOffBtn'),
+    simWaterSlider: document.getElementById('simWaterSlider'),
+    simWaterVal: document.getElementById('simWaterVal'),
+    simTrashSlider: document.getElementById('simTrashSlider'),
+    simTrashVal: document.getElementById('simTrashVal'),
+    simRainSlider: document.getElementById('simRainSlider'),
+    simRainVal: document.getElementById('simRainVal'),
+    simWalkSlider: document.getElementById('simWalkSlider'),
+    simWalkVal: document.getElementById('simWalkVal'),
+    autoWalkBtn: document.getElementById('autoWalkBtn'),
+
+    // Heads-up & Full-screen Alarm
+    headsUpBanner: document.getElementById('headsUpBanner'),
+    huTitle: document.getElementById('huTitle'),
+    huDesc: document.getElementById('huDesc'),
+    huCloseBtn: document.getElementById('huCloseBtn'),
+
+    alarmOverlay: document.getElementById('alarmOverlay'),
+    alarmActiveState: document.getElementById('alarmActiveState'),
+    alarmSafeState: document.getElementById('alarmSafeState'),
+    alarmWaterVal: document.getElementById('alarmWaterVal'),
+    alarmCauseText: document.getElementById('alarmCauseText'),
+    alarmShelterName: document.getElementById('alarmShelterName'),
+    alarmDistRemaining: document.getElementById('alarmDistRemaining'),
+    alarmSafeRad: document.getElementById('alarmSafeRad'),
+    alarmWalkProgress: document.getElementById('alarmWalkProgress'),
+    alarmSimWalkBtn: document.getElementById('alarmSimWalkBtn'),
+    snoozeAlarmBtn: document.getElementById('snoozeAlarmBtn'),
+    alarmGmapsLink: document.getElementById('alarmGmapsLink'),
+    safeArrivalDesc: document.getElementById('safeArrivalDesc'),
+    dismissSafeOverlayBtn: document.getElementById('dismissSafeOverlayBtn'),
+
+    // Settings
+    openSettingsBtn: document.getElementById('openSettingsBtn'),
+    closeSettingsBtn: document.getElementById('closeSettingsBtn'),
+    settingsBackdrop: document.getElementById('settingsBackdrop'),
+    settingsSheet: document.getElementById('settingsSheet'),
+    sheetDragArea: document.getElementById('sheetDragArea'),
+    volumeSlider: document.getElementById('volumeSlider'),
+    volumeValueLabel: document.getElementById('volumeValueLabel'),
+    hapticToggle: document.getElementById('hapticToggle'),
+    siagaInput: document.getElementById('siagaInput'),
+    siagaInputVal: document.getElementById('siagaInputVal'),
+    bahayaInput: document.getElementById('bahayaInput'),
+    bahayaInputVal: document.getElementById('bahayaInputVal'),
+    geofenceInput: document.getElementById('geofenceInput'),
+    geofenceInputVal: document.getElementById('geofenceInputVal'),
+    bmkgRegionSelect: document.getElementById('bmkgRegionSelect'),
+
+    // SVG Motion Blur Nodes
+    mbVerticalBlur: document.getElementById('mb-vertical-blur'),
+    mbHorizontalBlur: document.getElementById('mb-horizontal-blur')
+  };
+
+  /* ========================================================================
+     1. WEB AUDIO API SYNTHESIZER
+     ======================================================================== */
+  let audioCtx = null;
+
+  function ensureAudioContext() {
+    if (!audioCtx) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextClass) audioCtx = new AudioContextClass();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    if (audioCtx) {
+      el.audioUnlockBtn.classList.add('unlocked');
+      el.audioBtnLabel.textContent = `Audio ${config.volume}%`;
+    }
+  }
+
+  function playBeep() {
+    ensureAudioContext();
+    if (!audioCtx || config.volume <= 0) return;
+
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    const vol = (config.volume / 100) * 0.35;
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(880, now);
+    osc.frequency.exponentialRampToValueAtTime(1120, now + 0.12);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(vol, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.24);
+  }
+
+  function playSirenPulse() {
+    ensureAudioContext();
+    if (!audioCtx || config.volume <= 0) return;
+    if (Date.now() < state.snoozedUntil) return;
+
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    const vol = (config.volume / 100) * 0.5;
+
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(640, now);
+    osc.frequency.linearRampToValueAtTime(1060, now + 0.35);
+    osc.frequency.linearRampToValueAtTime(640, now + 0.7);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(vol, now + 0.05);
+    gain.gain.linearRampToValueAtTime(vol * 0.8, now + 0.62);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.74);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.76);
+
+    if (config.haptic && navigator.vibrate) {
+      navigator.vibrate([260, 120, 260]);
+    }
+  }
+
+  function playSafeChime() {
+    ensureAudioContext();
+    if (!audioCtx || config.volume <= 0) return;
+
+    const notes = [523.25, 659.25, 783.99];
+    notes.forEach((freq, idx) => {
+      const now = audioCtx.currentTime + idx * 0.12;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const vol = (config.volume / 100) * 0.3;
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(vol, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.38);
+    });
+  }
+
+  function startSirenLoop() {
+    if (timers.sirenInterval) return;
+    playSirenPulse();
+    timers.sirenInterval = setInterval(playSirenPulse, 900);
+  }
+
+  function stopSirenLoop() {
+    if (timers.sirenInterval) {
+      clearInterval(timers.sirenInterval);
+      timers.sirenInterval = null;
+    }
+  }
+
+  /* ========================================================================
+     2. 60FPS VELOCITY-COUPLED MOTION BLUR ENGINE
+     ======================================================================== */
+  const blurEngine = {
+    vBlur: 0,
+    hBlur: 0,
+    numBlur: 0,
+    lastScrollY: 0
+  };
+
+  function getBlurMultiplier() {
+    switch (config.blurLevel) {
+      case 'off': return 0;
+      case 'subtle': return 0.55;
+      case 'extreme': return 1.85;
+      default: return 1.0;
+    }
+  }
+
+  function triggerDirectionalBlur(axis, impulse) {
+    const mult = getBlurMultiplier();
+    if (mult <= 0) return;
+    if (axis === 'v') blurEngine.vBlur = Math.min(14, blurEngine.vBlur + impulse * mult);
+    if (axis === 'h') blurEngine.hBlur = Math.min(16, blurEngine.hBlur + impulse * mult);
+    if (axis === 'num') blurEngine.numBlur = Math.min(10, blurEngine.numBlur + impulse * mult);
+  }
+
+  window.addEventListener('scroll', () => {
+    const current = window.scrollY;
+    const delta = Math.abs(current - blurEngine.lastScrollY);
+    blurEngine.lastScrollY = current;
+    if (delta > 3) {
+      triggerDirectionalBlur('v', Math.min(8, delta * 0.14));
+    }
+  }, { passive: true });
+
+  function updateMotionBlurFrame() {
+    if (blurEngine.vBlur > 0.12) {
+      blurEngine.vBlur *= 0.82;
+      el.mbVerticalBlur.setAttribute('stdDeviation', `0 ${blurEngine.vBlur.toFixed(2)}`);
+      el.tabStage.style.filter = 'url(#mb-vertical)';
+    } else if (blurEngine.hBlur > 0.12) {
+      blurEngine.hBlur *= 0.82;
+      el.mbHorizontalBlur.setAttribute('stdDeviation', `${blurEngine.hBlur.toFixed(2)} 0`);
+      el.tabStage.style.filter = 'url(#mb-horizontal)';
+    } else {
+      blurEngine.vBlur = 0;
+      blurEngine.hBlur = 0;
+      if (el.tabStage.style.filter) el.tabStage.style.filter = '';
+    }
+
+    if (blurEngine.numBlur > 0.12) {
+      blurEngine.numBlur *= 0.8;
+      el.metricReadout.style.filter = `blur(${(blurEngine.numBlur * 0.35).toFixed(2)}px)`;
+    } else {
+      blurEngine.numBlur = 0;
+      if (el.metricReadout.style.filter) el.metricReadout.style.filter = '';
+    }
+  }
+
+  /* ========================================================================
+     3. FORMATTERS, AI DIAGNOSIS & TELEMETRY EVALUATION
+     ======================================================================== */
+  function formatWater(cm) {
+    if (config.unit === 'm') {
+      return { val: (cm / 100).toFixed(2), unit: 'm', full: `${(cm / 100).toFixed(2)} m` };
+    }
+    return { val: Math.round(cm).toString(), unit: 'cm', full: `${Math.round(cm)} cm` };
+  }
+
+  function computeRootCause() {
+    const trash = state.trashPercent;
+    const rain = state.rainMm;
+    const level = state.waterLevel;
+
+    if (level < config.siagaThreshold && trash < 55 && rain < 25) {
+      return {
+        short: 'Aliran Normal',
+        headline: 'Kondisi Aliran Normal & Lancar',
+        desc: 'Sensor ultrasonik, kamera deteksi sampah, dan radar cuaca BMKG menunjukkan aliran sungai terkendali tanpa hambatan.',
+        conf: 'Akurasi 97%'
+      };
+    }
+
+    if (trash >= 60 && rain >= 35) {
+      return {
+        short: `Kombinasi Sampah (${trash}%) & Hujan Lebat`,
+        headline: 'Penyebab: Tumpukan Sampah + Hujan Lebat',
+        desc: `Kamera AI mendeteksi ${trash}% penyumbatan sampah di pintu air bersamaan dengan hujan deras ${rain} mm/jam dari BMKG.`,
+        conf: 'Akurasi 98%'
+      };
+    }
+
+    if (trash >= 55 && rain < 35) {
+      return {
+        short: `Penyumbatan Sampah (${trash}%)`,
+        headline: 'Penyebab Utama: Penyumbatan Sampah',
+        desc: `Curah hujan tergolong ringan (${rain} mm/jam), namun kamera AI mendeteksi tumpukan sampah ${trash}% yang menghambat aliran sungai.`,
+        conf: 'Akurasi 96%'
+      };
+    }
+
+    if (rain >= 35 && trash < 55) {
+      return {
+        short: `Curah Hujan Ekstrem (${rain} mm/j)`,
+        headline: 'Penyebab Utama: Curah Hujan Ekstrem (BMKG)',
+        desc: `Saluran terpantau relatif bersih (${trash}% sampah), kenaikan air dipicu intensitas hujan tinggi ${rain} mm/jam di wilayah pantauan.`,
+        conf: 'Akurasi 95%'
+      };
+    }
+
+    return {
+      short: 'Kiriman Debit Air Hulu',
+      headline: 'Waspada Kiriman Debit Air dari Hulu',
+      desc: 'Tinggi muka air meningkat bertahap meski hujan lokal ringan. Pantau terus pergerakan air dan kesiapan jalur evakuasi.',
+      conf: 'Akurasi 92%'
+    };
+  }
+
+  function getShelterDistance() {
+    const shelter = SHELTERS[state.selectedShelter];
+    return Math.max(0, Math.round(shelter.startDist * (1 - state.walkProgress / 100)));
+  }
+
+  function updateGoogleMapsLinks(shelter) {
+    const url = `https://www.google.com/maps/dir/?api=1&destination=${shelter.lat},${shelter.lng}&travelmode=walking`;
+    el.mainGmapsLink.href = url;
+    el.alarmGmapsLink.href = url;
+  }
+
+  function evaluateSystem() {
+    const cm = state.waterLevel;
+    const diff = cm - state.prevWaterLevel;
+    if (Math.abs(diff) >= 4) {
+      triggerDirectionalBlur('num', Math.min(8, Math.abs(diff) * 0.15));
+    }
+    state.prevWaterLevel = cm;
+
+    const fmt = formatWater(cm);
+    el.waterValueDisplay.textContent = fmt.val;
+    el.waterUnitDisplay.textContent = fmt.unit;
+    el.siagaLabel.textContent = formatWater(config.siagaThreshold).full;
+    el.bahayaLabel.textContent = formatWater(config.bahayaThreshold).full;
+
+    const deltaSign = diff > 0 ? '+' : '';
+    el.waterDeltaText.textContent =
+      diff === 0
+        ? 'Stabil • 0.0 cm/mnt'
+        : `${diff > 0 ? 'Naik cepat' : 'Surut'} • ${deltaSign}${(diff * 0.4).toFixed(1)} cm/mnt`;
+
+    let threat = 'safe';
+    if (cm >= config.bahayaThreshold) threat = 'danger';
+    else if (cm >= config.siagaThreshold) threat = 'warn';
+
+    el.appShell.classList.remove('state-safe', 'state-warn', 'state-danger');
+    el.appShell.classList.add(`state-${threat}`);
+
+    el.statusBadge.className = `status-badge ${threat}`;
+    el.statusText.textContent = threat === 'danger' ? 'BAHAYA' : threat === 'warn' ? 'SIAGA' : 'AMAN';
+    el.evacNavDot.classList.toggle('visible', threat !== 'safe');
+    el.desktopEvacDot.classList.toggle('visible', threat !== 'safe');
+
+    // AI Root-cause Diagnosis
+    const cause = computeRootCause();
+    el.diagnosisHeadline.textContent = cause.headline;
+    el.diagnosisDesc.textContent = cause.desc;
+    el.diagnosisConfidence.textContent = cause.conf;
+
+    const trashFactor = Math.min(100, Math.round(state.trashPercent));
+    const rainFactor = Math.min(100, Math.round((state.rainMm / 80) * 100));
+    el.factorTrashPct.textContent = `${trashFactor}%`;
+    el.factorTrashBar.style.width = `${trashFactor}%`;
+    el.factorRainPct.textContent = `${rainFactor}%`;
+    el.factorRainBar.style.width = `${rainFactor}%`;
+
+    // Camera HUD
+    const objCount = Math.max(0, Math.round(state.trashPercent / 12));
+    el.camHudMeta.textContent = `Objek: ${objCount} • Kepadatan ${state.trashPercent}%`;
+
+    // Weather UI
+    el.weatherRainVal.textContent = `${state.rainMm} mm/j`;
+    if (state.rainMm >= 40) {
+      el.weatherEmoji.textContent = '⛈️';
+      el.weatherCond.textContent = 'Hujan Lebat & Petir';
+      el.weatherTemp.textContent = '25°C';
+    } else if (state.rainMm >= 15) {
+      el.weatherEmoji.textContent = '🌧️';
+      el.weatherCond.textContent = 'Hujan Sedang';
+      el.weatherTemp.textContent = '27°C';
+    } else {
+      el.weatherEmoji.textContent = '⛅';
+      el.weatherCond.textContent = 'Berawan Tebal';
+      el.weatherTemp.textContent = '29°C';
+    }
+    el.fc1.textContent = `${Math.round(state.rainMm * 1.1)} mm/j`;
+    el.fc2.textContent = `${Math.round(state.rainMm * 1.25)} mm/j`;
+    el.fc3.textContent = `${Math.round(state.rainMm * 0.9)} mm/j`;
+
+    // GPS Evacuation & Geofence Check
+    const dist = getShelterDistance();
+    const shelter = SHELTERS[state.selectedShelter];
+    const isInsideSafeZone = dist <= config.safeRadius;
+    updateGoogleMapsLinks(shelter);
+
+    el.evacDistanceText.textContent = `${dist} m`;
+    el.evacEtaText.textContent = dist === 0 ? 'Tiba' : `${Math.max(1, Math.ceil(dist / 70))} mnt`;
+    el.gfRadiusLabel.textContent = config.safeRadius;
+
+    SHELTERS.forEach((s, i) => {
+      const d = Math.max(0, Math.round(s.startDist * (1 - state.walkProgress / 100)));
+      const node = document.getElementById(`shelterDist${i}`);
+      if (node) node.textContent = `${d} m`;
+    });
+
+    if (isInsideSafeZone) {
+      el.geofenceBanner.className = 'geofence-banner safe';
+      el.gfIcon.textContent = '🛡️';
+      el.gfTitle.textContent = `Terverifikasi di Zona Aman (${shelter.name})`;
+    } else {
+      el.geofenceBanner.className = 'geofence-banner warning';
+      el.gfIcon.textContent = '📍';
+      el.gfTitle.textContent = 'Posisi: Area Bantaran Sungai (Rawan)';
+    }
+
+    // Alert Handling (HP Nyala vs HP Mati)
+    if (threat === 'danger') {
+      if (state.phoneMode === 'on') {
+        stopSirenLoop();
+        el.alarmOverlay.classList.remove('active');
+        if (state.lastThreat !== 'danger') {
+          showHeadsUpBanner(fmt.full, cause.short, shelter.name);
+          playBeep();
+        }
+      } else {
+        hideHeadsUpBanner();
+        el.alarmOverlay.classList.add('active');
+        el.alarmWaterVal.textContent = fmt.full;
+        el.alarmCauseText.textContent = `Penyebab: ${cause.short}`;
+        el.alarmShelterName.textContent = shelter.name;
+        el.alarmDistRemaining.textContent = `${dist} m`;
+        el.alarmSafeRad.textContent = config.safeRadius;
+        el.alarmWalkProgress.style.width = `${state.walkProgress}%`;
+
+        if (isInsideSafeZone) {
+          stopSirenLoop();
+          el.alarmOverlay.classList.add('safe-mode');
+          el.alarmActiveState.classList.add('hidden');
+          el.alarmSafeState.classList.remove('hidden');
+          el.safeArrivalDesc.innerHTML = `Posisi Anda terkonfirmasi di <strong>${shelter.name}</strong>. Sirine darurat telah dimatikan otomatis.`;
+          if (!state.safeVerified) {
+            state.safeVerified = true;
+            playSafeChime();
+          }
+        } else {
+          state.safeVerified = false;
+          el.alarmOverlay.classList.remove('safe-mode');
+          el.alarmActiveState.classList.remove('hidden');
+          el.alarmSafeState.classList.add('hidden');
+          startSirenLoop();
+        }
+      }
+    } else {
+      stopSirenLoop();
+      state.safeVerified = false;
+      el.alarmOverlay.classList.remove('active', 'safe-mode');
+      if (threat === 'warn' && state.lastThreat === 'safe') {
+        showHeadsUpBanner(fmt.full, cause.short, shelter.name, true);
+        playBeep();
+      }
+    }
+
+    state.lastThreat = threat;
+  }
+
+  function showHeadsUpBanner(waterStr, causeShort, shelterName, isWarn = false) {
+    el.huTitle.textContent = isWarn
+      ? `Status SIAGA: Air ${waterStr}`
+      : `BAHAYA BANJIR: Air ${waterStr}`;
+    el.huDesc.textContent = `${causeShort}. Arah evakuasi: ${shelterName}.`;
+    el.headsUpBanner.classList.add('show');
+
+    if (timers.bannerTimeout) clearTimeout(timers.bannerTimeout);
+    timers.bannerTimeout = setTimeout(hideHeadsUpBanner, 5500);
+  }
+
+  function hideHeadsUpBanner() {
+    el.headsUpBanner.classList.remove('show');
+  }
+
+  /* ========================================================================
+     4. REAL-TIME CANVAS RENDERERS (Tank, AI Cam, & Dual Navigation Maps)
+     ======================================================================== */
+  const waterCanvas = document.getElementById('waterCanvas');
+  const wCtx = waterCanvas.getContext('2d');
+  const camCanvas = document.getElementById('camCanvas');
+  const cCtx = camCanvas.getContext('2d');
+  const radarCanvas = document.getElementById('radarCanvas');
+  const rCtx = radarCanvas.getContext('2d');
+  const alarmMapCanvas = document.getElementById('alarmMapCanvas');
+  const aCtx = alarmMapCanvas.getContext('2d');
+
+  const trashItems = Array.from({ length: 14 }, (_, i) => ({
+    x: (i * 29) % 380,
+    y: 45 + ((i * 37) % 120),
+    w: 17 + (i % 3) * 7,
+    h: 11 + (i % 2) * 5,
+    speed: 0.65 + (i % 4) * 0.25,
+    conf: 88 + (i % 11)
+  }));
+
+  const gpsTrail = [];
+
+  function renderWaterTank(t) {
+    const W = waterCanvas.width;
+    const H = waterCanvas.height;
+    wCtx.clearRect(0, 0, W, H);
+
+    const pct = Math.min(0.95, Math.max(0.08, state.waterLevel / 240));
+    const fillY = H - pct * H;
+
+    let topColor = '#38bdf8';
+    let botColor = '#0284c7';
+    if (state.waterLevel >= config.bahayaThreshold) {
+      topColor = '#f87171';
+      botColor = '#b91c1c';
+    } else if (state.waterLevel >= config.siagaThreshold) {
+      topColor = '#fbbf24';
+      botColor = '#b45309';
+    }
+
+    const grad = wCtx.createLinearGradient(0, fillY, 0, H);
+    grad.addColorStop(0, topColor);
+    grad.addColorStop(1, botColor);
+
+    wCtx.beginPath();
+    wCtx.moveTo(0, H);
+    for (let x = 0; x <= W; x += 4) {
+      const wave = Math.sin(x * 0.055 + t * 0.004) * 4 + Math.cos(x * 0.03 - t * 0.003) * 2;
+      wCtx.lineTo(x, fillY + wave);
+    }
+    wCtx.lineTo(W, H);
+    wCtx.closePath();
+    wCtx.fillStyle = grad;
+    wCtx.fill();
+
+    wCtx.beginPath();
+    for (let x = 0; x <= W; x += 4) {
+      const wave = Math.sin(x * 0.055 + t * 0.004) * 4 + Math.cos(x * 0.03 - t * 0.003) * 2;
+      if (x === 0) wCtx.moveTo(x, fillY + wave);
+      else wCtx.lineTo(x, fillY + wave);
+    }
+    wCtx.strokeStyle = 'rgba(255,255,255,0.55)';
+    wCtx.lineWidth = 2;
+    wCtx.stroke();
+
+    const dangerY = H - Math.min(0.95, config.bahayaThreshold / 240) * H;
+    const siagaY = H - Math.min(0.95, config.siagaThreshold / 240) * H;
+
+    wCtx.setLineDash([4, 4]);
+    wCtx.strokeStyle = 'rgba(239, 68, 68, 0.78)';
+    wCtx.beginPath();
+    wCtx.moveTo(0, dangerY);
+    wCtx.lineTo(W, dangerY);
+    wCtx.stroke();
+
+    wCtx.strokeStyle = 'rgba(245, 158, 11, 0.68)';
+    wCtx.beginPath();
+    wCtx.moveTo(0, siagaY);
+    wCtx.lineTo(W, siagaY);
+    wCtx.stroke();
+    wCtx.setLineDash([]);
+  }
+
+  function renderCameraFeed(t) {
+    const W = camCanvas.width;
+    const H = camCanvas.height;
+
+    cCtx.fillStyle = state.nightVision ? '#03190e' : '#08172b';
+    cCtx.fillRect(0, 0, W, H);
+
+    cCtx.strokeStyle = state.nightVision ? 'rgba(52, 211, 153, 0.16)' : 'rgba(56, 189, 248, 0.16)';
+    cCtx.lineWidth = 1.5;
+    for (let i = 0; i < 14; i++) {
+      const y = 26 + i * 13;
+      const offset = ((t * 0.09 + i * 43) % (W + 80)) - 40;
+      cCtx.beginPath();
+      cCtx.moveTo(offset, y);
+      cCtx.lineTo(offset + 38, y);
+      cCtx.stroke();
+    }
+
+    const activeCount = Math.round((state.trashPercent / 100) * trashItems.length);
+    for (let i = 0; i < activeCount; i++) {
+      const item = trashItems[i];
+      item.x += item.speed;
+      if (item.x > W + 20) item.x = -25;
+
+      const bobY = item.y + Math.sin(t * 0.004 + i) * 2.5;
+
+      cCtx.fillStyle = state.nightVision ? 'rgba(16, 185, 129, 0.12)' : 'rgba(148, 163, 184, 0.14)';
+      cCtx.fillRect(item.x - 16, bobY + 2, 16, item.h - 4);
+
+      cCtx.fillStyle = state.nightVision ? '#34d399' : '#cbd5e1';
+      cCtx.beginPath();
+      cCtx.roundRect(item.x, bobY, item.w, item.h, 4);
+      cCtx.fill();
+
+      cCtx.strokeStyle = state.trashPercent >= 55 ? '#ef4444' : '#f59e0b';
+      cCtx.lineWidth = 1.4;
+      cCtx.strokeRect(item.x - 3, bobY - 3, item.w + 6, item.h + 6);
+
+      cCtx.fillStyle = state.trashPercent >= 55 ? '#ef4444' : '#f59e0b';
+      cCtx.font = '600 10px "JetBrains Mono", monospace';
+      cCtx.fillText(`TRASH ${item.conf}%`, item.x - 3, bobY - 6);
+    }
+  }
+
+  // SHARED VECTOR STREET & EVACUATION NAVIGATION MAP RENDERER
+  function drawNavigationMap(ctx, canvas, t, isEmergencyOverlay = false) {
+    const W = canvas.width;
+    const H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    // Base map background
+    ctx.fillStyle = isEmergencyOverlay ? '#07101f' : '#060e1d';
+    ctx.fillRect(0, 0, W, H);
+
+    // City blocks (subtle topographic polygons)
+    ctx.fillStyle = 'rgba(30, 41, 59, 0.45)';
+    ctx.beginPath();
+    ctx.roundRect(W * 0.05, H * 0.08, W * 0.34, H * 0.36, 10);
+    ctx.roundRect(W * 0.48, H * 0.08, W * 0.46, H * 0.34, 10);
+    ctx.roundRect(W * 0.46, H * 0.52, W * 0.48, H * 0.38, 10);
+    ctx.fill();
+
+    // Street network
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+    ctx.lineWidth = 7;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    // Main horizontal avenue
+    ctx.moveTo(0, H * 0.46);
+    ctx.lineTo(W, H * 0.46);
+    // Vertical collector road
+    ctx.moveTo(W * 0.43, 0);
+    ctx.lineTo(W * 0.43, H);
+    // Secondary road to shelter
+    ctx.moveTo(W * 0.43, H * 0.24);
+    ctx.lineTo(W * 0.92, H * 0.24);
+    ctx.stroke();
+
+    // Road center markings
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([6, 6]);
+    ctx.beginPath();
+    ctx.moveTo(0, H * 0.46);
+    ctx.lineTo(W, H * 0.46);
+    ctx.moveTo(W * 0.43, 0);
+    ctx.lineTo(W * 0.43, H);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // River channel (Kali Cipinang)
+    ctx.strokeStyle = state.waterLevel >= config.bahayaThreshold ? 'rgba(239, 68, 68, 0.42)' : 'rgba(14, 165, 233, 0.36)';
+    ctx.lineWidth = 18;
+    ctx.beginPath();
+    ctx.moveTo(W * 0.08, H);
+    ctx.quadraticCurveTo(W * 0.22, H * 0.66, W * 0.36, H * 0.56);
+    ctx.stroke();
+
+    // Street labels
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.55)';
+    ctx.font = '600 10px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('JL. RAYA KALIMALANG', W * 0.52, H * 0.44);
+    ctx.fillText('KALI CIPINANG', W * 0.06, H * 0.86);
+
+    const startX = W * 0.21;
+    const startY = H * 0.65;
+    const shelter = SHELTERS[state.selectedShelter];
+    const targetX = shelter.x * W;
+    const targetY = shelter.y * H;
+
+    // Flood Danger Zone
+    const pulse = Math.sin(t * 0.0045) * 5;
+    ctx.fillStyle = 'rgba(239, 68, 68, 0.18)';
+    ctx.beginPath();
+    ctx.arc(startX, startY, 50 + pulse, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(239, 68, 68, 0.65)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Safe Geofence Circle
+    ctx.fillStyle = 'rgba(16, 185, 129, 0.2)';
+    ctx.beginPath();
+    ctx.arc(targetX, targetY, 38, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#10b981';
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+
+    // Turn-by-turn street waypoint
+    const midX = W * 0.43;
+    const midY = H * 0.46;
+
+    // Glowing evacuation route polyline
+    ctx.strokeStyle = 'rgba(52, 211, 153, 0.32)';
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.moveTo(startX, startY);
+    ctx.lineTo(midX, midY);
+    ctx.lineTo(midX, targetY);
+    ctx.lineTo(targetX, targetY);
+    ctx.stroke();
+
+    ctx.setLineDash([7, 6]);
+    ctx.lineDashOffset = -(t * 0.03) % 26;
+    ctx.strokeStyle = '#34d399';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(startX, startY);
+    ctx.lineTo(midX, midY);
+    ctx.lineTo(midX, targetY);
+    ctx.lineTo(targetX, targetY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Shelter Destination Pin
+    ctx.fillStyle = '#10b981';
+    ctx.beginPath();
+    ctx.arc(targetX, targetY, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#ecfdf5';
+    ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+    const labelX = Math.min(W - 155, Math.max(12, targetX - 65));
+    ctx.fillText(shelter.name, labelX, targetY - 14);
+
+    // User GPS Marker along polyline
+    const p = state.walkProgress / 100;
+    let userX, userY;
+    if (p < 0.35) {
+      const seg = p / 0.35;
+      userX = startX + (midX - startX) * seg;
+      userY = startY + (midY - startY) * seg;
+    } else if (p < 0.65) {
+      const seg = (p - 0.35) / 0.3;
+      userX = midX;
+      userY = midY + (targetY - midY) * seg;
+    } else {
+      const seg = (p - 0.65) / 0.35;
+      userX = midX + (targetX - midX) * seg;
+      userY = targetY;
+    }
+
+    gpsTrail.push({ x: userX, y: userY });
+    if (gpsTrail.length > 14) gpsTrail.shift();
+
+    gpsTrail.forEach((pt, idx) => {
+      const alpha = (idx / gpsTrail.length) * 0.42;
+      ctx.fillStyle = `rgba(56, 189, 248, ${alpha.toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // User Blue Dot + Halo
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.28)';
+    ctx.beginPath();
+    ctx.arc(userX, userY, 14 + Math.sin(t * 0.006) * 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath();
+    ctx.arc(userX, userY, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#bae6fd';
+    ctx.font = '700 10px "JetBrains Mono", monospace';
+    ctx.fillText('ANDA', userX - 13, userY + 20);
+  }
+
+  function mainAnimationLoop(timestamp) {
+    if (!document.hidden) {
+      updateMotionBlurFrame();
+      renderWaterTank(timestamp);
+      renderCameraFeed(timestamp);
+      drawNavigationMap(rCtx, radarCanvas, timestamp, false);
+      if (el.alarmOverlay.classList.contains('active')) {
+        drawNavigationMap(aCtx, alarmMapCanvas, timestamp, true);
+      }
+    }
+    requestAnimationFrame(mainAnimationLoop);
+  }
+
+  /* ========================================================================
+     5. NAVIGATION, MAP SWITCHERS & SETTINGS MODAL
+     ======================================================================== */
+  function switchMobileTab(tab) {
+    state.activeMobileTab = tab;
+    triggerDirectionalBlur('h', 10);
+    el.navMonitorBtn.classList.toggle('active', tab === 'monitor');
+    el.navEvakuasiBtn.classList.toggle('active', tab === 'evakuasi');
+    el.viewMonitor.classList.toggle('active', tab === 'monitor');
+    el.viewEvakuasi.classList.toggle('active', tab === 'evakuasi');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function switchDesktopTab(mode) {
+    state.activeDesktopTab = mode;
+    triggerDirectionalBlur('h', 8);
+    document.querySelectorAll('.d-nav-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.dtab === mode);
+    });
+
+    if (mode === 'all') {
+      el.dashboardGrid.classList.remove('single-focus');
+      el.viewMonitor.classList.add('active');
+      el.viewEvakuasi.classList.add('active');
+    } else if (mode === 'monitor') {
+      el.dashboardGrid.classList.add('single-focus');
+      el.viewMonitor.classList.add('active');
+      el.viewEvakuasi.classList.remove('active');
+    } else {
+      el.dashboardGrid.classList.add('single-focus');
+      el.viewMonitor.classList.remove('active');
+      el.viewEvakuasi.classList.add('active');
+    }
+  }
+
+  function openSettings() {
+    state.settingsOpen = true;
+    triggerDirectionalBlur('v', 9);
+    el.settingsBackdrop.classList.add('open');
+    el.settingsSheet.classList.add('open');
+    if (window.history && window.history.pushState) {
+      window.history.pushState({ settings: true }, '');
+    }
+  }
+
+  function closeSettings(fromPopState = false) {
+    if (!state.settingsOpen) return;
+    state.settingsOpen = false;
+    triggerDirectionalBlur('v', 7);
+    el.settingsBackdrop.classList.remove('open');
+    el.settingsSheet.classList.remove('open');
+    if (!fromPopState && window.history && window.history.state && window.history.state.settings) {
+      window.history.back();
+    }
+  }
+
+  function applyConfigToUI() {
+    document.documentElement.setAttribute('data-theme', config.theme);
+    document.documentElement.setAttribute('data-font', config.fontFamily);
+    document.documentElement.setAttribute('data-scale', config.fontScale);
+
+    el.volumeSlider.value = config.volume;
+    el.volumeValueLabel.textContent = `${config.volume}%`;
+    if (audioCtx) el.audioBtnLabel.textContent = `Audio ${config.volume}%`;
+
+    el.hapticToggle.checked = config.haptic;
+    el.siagaInput.value = config.siagaThreshold;
+    el.siagaInputVal.textContent = `${config.siagaThreshold} cm`;
+    el.bahayaInput.value = config.bahayaThreshold;
+    el.bahayaInputVal.textContent = `${config.bahayaThreshold} cm`;
+    el.geofenceInput.value = config.safeRadius;
+    el.geofenceInputVal.textContent = `${config.safeRadius} m`;
+
+    document.querySelectorAll('.theme-card').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.themeVal === config.theme);
+    });
+    document.querySelectorAll('#fontScaleGroup .seg-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.scaleVal === config.fontScale);
+    });
+    document.querySelectorAll('#fontFamilyGroup .seg-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.fontVal === config.fontFamily);
+    });
+    document.querySelectorAll('#blurLevelGroup .seg-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.blurVal === config.blurLevel);
+    });
+    document.querySelectorAll('#unitGroup .seg-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.unitVal === config.unit);
+    });
+    document.querySelectorAll('#bmkgModeGroup .seg-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.bmkgMode === config.bmkgMode);
+    });
+
+    const [, regionName] = config.bmkgRegion.split('|');
+    el.bmkgRegionLabel.textContent = regionName || 'Pondok Kelapa, Jakarta Timur';
+    el.bmkgSourceBadge.textContent = config.bmkgMode === 'live' ? 'BMKG Live' : 'Simulasi';
+    el.bmkgRegionSelect.value = config.bmkgRegion;
+
+    evaluateSystem();
+  }
+
+  function startAutoWalk() {
+    if (timers.walkInterval) {
+      clearInterval(timers.walkInterval);
+      timers.walkInterval = null;
+      el.autoWalkBtn.textContent = '🚶 Jalan Aman';
+      el.alarmSimWalkBtn.textContent = '🚶 Simulasi Jalan';
+      return;
+    }
+    if (state.walkProgress >= 100) state.walkProgress = 0;
+    el.autoWalkBtn.textContent = '⏸ Berhenti';
+    el.alarmSimWalkBtn.textContent = '⏸ Berhenti';
+
+    timers.walkInterval = setInterval(() => {
+      state.walkProgress = Math.min(100, state.walkProgress + 4);
+      el.simWalkSlider.value = state.walkProgress;
+      const dist = getShelterDistance();
+      el.simWalkVal.textContent =
+        dist <= config.safeRadius ? `${state.walkProgress}% (Zona Aman)` : `${state.walkProgress}% (${dist}m)`;
+      evaluateSystem();
+
+      if (state.walkProgress >= 100) {
+        clearInterval(timers.walkInterval);
+        timers.walkInterval = null;
+        el.autoWalkBtn.textContent = '🚶 Jalan Aman';
+        el.alarmSimWalkBtn.textContent = '🚶 Simulasi Jalan';
+      }
+    }, 220);
+  }
+
+  async function syncBmkgLive() {
+    const [adm4] = config.bmkgRegion.split('|');
+    el.bmkgSourceBadge.textContent = 'Menyinkronkan...';
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+    try {
+      const res = await fetch(`https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=${encodeURIComponent(adm4)}`, {
+        signal: controller.signal
+      });
+      clearTimeout(timeoutId);
+      if (!res.ok) throw new Error('HTTP error');
+      const data = await res.json();
+      const cuaca = data?.data?.[0]?.cuaca?.[0]?.[0];
+      if (cuaca) {
+        el.weatherTemp.textContent = `${cuaca.t ?? 28}°C`;
+        el.weatherCond.textContent = cuaca.weather_desc || 'Berawan';
+        el.weatherHumidity.textContent = `${cuaca.hu ?? 80}%`;
+        el.weatherWind.textContent = `${cuaca.ws ?? 10} km/j`;
+        el.bmkgSourceBadge.textContent = 'BMKG Live ✓';
+      } else {
+        throw new Error('Format kosong');
+      }
+    } catch {
+      clearTimeout(timeoutId);
+      el.bmkgSourceBadge.textContent = 'Simulasi Fallback';
+    }
+  }
+
+  // WIRE UP EVENTS
+  el.audioUnlockBtn.addEventListener('click', () => {
+    ensureAudioContext();
+    playBeep();
+  });
+
+  el.navMonitorBtn.addEventListener('click', () => switchMobileTab('monitor'));
+  el.navEvakuasiBtn.addEventListener('click', () => switchMobileTab('evakuasi'));
+
+  document.querySelectorAll('.d-nav-btn').forEach((btn) => {
+    btn.addEventListener('click', () => switchDesktopTab(btn.dataset.dtab));
+  });
+
+  // Main Map Vector vs OSM Toggle
+  el.mainMapVectorBtn.addEventListener('click', () => {
+    el.mainMapVectorBtn.classList.add('active');
+    el.mainMapOsmBtn.classList.remove('active');
+    radarCanvas.classList.remove('hidden');
+    el.mainOsmFrame.classList.add('hidden');
+  });
+  el.mainMapOsmBtn.addEventListener('click', () => {
+    el.mainMapOsmBtn.classList.add('active');
+    el.mainMapVectorBtn.classList.remove('active');
+    radarCanvas.classList.add('hidden');
+    el.mainOsmFrame.classList.remove('hidden');
+  });
+
+  // Alarm Overlay Map Vector vs OSM Toggle
+  el.alarmMapVectorBtn.addEventListener('click', () => {
+    el.alarmMapVectorBtn.classList.add('active');
+    el.alarmMapOsmBtn.classList.remove('active');
+    alarmMapCanvas.classList.remove('hidden');
+    el.alarmOsmFrame.classList.add('hidden');
+  });
+  el.alarmMapOsmBtn.addEventListener('click', () => {
+    el.alarmMapOsmBtn.classList.add('active');
+    el.alarmMapVectorBtn.classList.remove('active');
+    alarmMapCanvas.classList.add('hidden');
+    el.alarmOsmFrame.classList.remove('hidden');
+  });
+
+  // Settings modal events
+  el.openSettingsBtn.addEventListener('click', openSettings);
+  el.closeSettingsBtn.addEventListener('click', () => closeSettings(false));
+  el.settingsBackdrop.addEventListener('click', () => closeSettings(false));
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && state.settingsOpen) closeSettings(false);
+  });
+
+  window.addEventListener('popstate', () => {
+    if (state.settingsOpen) closeSettings(true);
+  });
+
+  let dragStartY = 0;
+  el.sheetDragArea.addEventListener('touchstart', (e) => {
+    dragStartY = e.touches[0].clientY;
+  }, { passive: true });
+  el.sheetDragArea.addEventListener('touchmove', (e) => {
+    if (e.touches[0].clientY - dragStartY > 55) closeSettings(false);
+  }, { passive: true });
+
+  document.querySelectorAll('.s-tab').forEach((tabBtn) => {
+    tabBtn.addEventListener('click', () => {
+      const target = tabBtn.dataset.stab;
+      document.querySelectorAll('.s-tab').forEach((b) => b.classList.toggle('active', b === tabBtn));
+      document.querySelectorAll('.s-panel').forEach((p) => p.classList.toggle('active', p.id === `spanel-${target}`));
+    });
+  });
+
+  el.volumeSlider.addEventListener('input', (e) => {
+    config.volume = Number(e.target.value);
+    saveConfig();
+    applyConfigToUI();
+  });
+  document.getElementById('volMuteBtn').addEventListener('click', () => { config.volume = 0; saveConfig(); applyConfigToUI(); });
+  document.getElementById('volMidBtn').addEventListener('click', () => { config.volume = 50; saveConfig(); applyConfigToUI(); playBeep(); });
+  document.getElementById('volMaxBtn').addEventListener('click', () => { config.volume = 100; saveConfig(); applyConfigToUI(); playBeep(); });
+  document.getElementById('testBeepBtn').addEventListener('click', playBeep);
+  document.getElementById('testAlarmBtn').addEventListener('click', playSirenPulse);
+
+  el.hapticToggle.addEventListener('change', (e) => {
+    config.haptic = e.target.checked;
+    saveConfig();
+  });
+
+  document.querySelectorAll('.theme-card').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      config.theme = btn.dataset.themeVal;
+      saveConfig();
+      applyConfigToUI();
+    });
+  });
+
+  document.querySelectorAll('#fontScaleGroup .seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      config.fontScale = btn.dataset.scaleVal;
+      saveConfig();
+      applyConfigToUI();
+    });
+  });
+
+  document.querySelectorAll('#fontFamilyGroup .seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      config.fontFamily = btn.dataset.fontVal;
+      saveConfig();
+      applyConfigToUI();
+    });
+  });
+
+  document.querySelectorAll('#blurLevelGroup .seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      config.blurLevel = btn.dataset.blurVal;
+      saveConfig();
+      applyConfigToUI();
+      triggerDirectionalBlur('v', 12);
+    });
+  });
+
+  document.getElementById('testBlurBtn').addEventListener('click', () => {
+    triggerDirectionalBlur('v', 14);
+    triggerDirectionalBlur('num', 10);
+  });
+
+  el.siagaInput.addEventListener('input', (e) => {
+    config.siagaThreshold = Number(e.target.value);
+    if (config.bahayaThreshold <= config.siagaThreshold) {
+      config.bahayaThreshold = config.siagaThreshold + 20;
+    }
+    saveConfig();
+    applyConfigToUI();
+  });
+
+  el.bahayaInput.addEventListener('input', (e) => {
+    config.bahayaThreshold = Math.max(config.siagaThreshold + 10, Number(e.target.value));
+    saveConfig();
+    applyConfigToUI();
+  });
+
+  el.geofenceInput.addEventListener('input', (e) => {
+    config.safeRadius = Number(e.target.value);
+    saveConfig();
+    applyConfigToUI();
+  });
+
+  document.querySelectorAll('#unitGroup .seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      config.unit = btn.dataset.unitVal;
+      saveConfig();
+      applyConfigToUI();
+    });
+  });
+
+  document.querySelectorAll('#bmkgModeGroup .seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      config.bmkgMode = btn.dataset.bmkgMode;
+      saveConfig();
+      applyConfigToUI();
+      if (config.bmkgMode === 'live') syncBmkgLive();
+    });
+  });
+
+  el.bmkgRegionSelect.addEventListener('change', (e) => {
+    config.bmkgRegion = e.target.value;
+    saveConfig();
+    applyConfigToUI();
+    if (config.bmkgMode === 'live') syncBmkgLive();
+  });
+
+  document.getElementById('syncBmkgBtn').addEventListener('click', syncBmkgLive);
+
+  el.nightVisionBtn.addEventListener('click', () => {
+    state.nightVision = !state.nightVision;
+    el.nightVisionBtn.classList.toggle('active', state.nightVision);
+  });
+
+  document.querySelectorAll('.shelter-item').forEach((item) => {
+    item.addEventListener('click', () => {
+      state.selectedShelter = Number(item.dataset.shelter);
+      gpsTrail.length = 0;
+      document.querySelectorAll('.shelter-item').forEach((b) => b.classList.toggle('active', b === item));
+      evaluateSystem();
+    });
+  });
+
+  // Simulator controls
+  el.toggleSimBtn.addEventListener('click', () => {
+    const collapsed = el.simBody.classList.toggle('collapsed');
+    el.toggleSimBtn.textContent = collapsed ? 'Tampilkan' : 'Sembunyikan';
+  });
+
+  el.modePhoneOnBtn.addEventListener('click', () => {
+    state.phoneMode = 'on';
+    el.modePhoneOnBtn.classList.add('active');
+    el.modePhoneOffBtn.classList.remove('active');
+    evaluateSystem();
+  });
+
+  el.modePhoneOffBtn.addEventListener('click', () => {
+    state.phoneMode = 'off';
+    el.modePhoneOffBtn.classList.add('active');
+    el.modePhoneOnBtn.classList.remove('active');
+    evaluateSystem();
+  });
+
+  el.simWaterSlider.addEventListener('input', (e) => {
+    state.waterLevel = Number(e.target.value);
+    el.simWaterVal.textContent = `${state.waterLevel} cm`;
+    evaluateSystem();
+  });
+
+  el.simTrashSlider.addEventListener('input', (e) => {
+    state.trashPercent = Number(e.target.value);
+    el.simTrashVal.textContent = `${state.trashPercent}%`;
+    evaluateSystem();
+  });
+
+  el.simRainSlider.addEventListener('input', (e) => {
+    state.rainMm = Number(e.target.value);
+    el.simRainVal.textContent = `${state.rainMm} mm/j`;
+    evaluateSystem();
+  });
+
+  document.querySelectorAll('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.waterLevel = Number(btn.dataset.water);
+      state.trashPercent = Number(btn.dataset.trash);
+      state.rainMm = Number(btn.dataset.rain);
+
+      el.simWaterSlider.value = state.waterLevel;
+      el.simWaterVal.textContent = `${state.waterLevel} cm`;
+      el.simTrashSlider.value = state.trashPercent;
+      el.simTrashVal.textContent = `${state.trashPercent}%`;
+      el.simRainSlider.value = state.rainMm;
+      el.simRainVal.textContent = `${state.rainMm} mm/j`;
+
+      evaluateSystem();
+    });
+  });
+
+  el.simWalkSlider.addEventListener('input', (e) => {
+    state.walkProgress = Number(e.target.value);
+    const dist = getShelterDistance();
+    el.simWalkVal.textContent =
+      dist <= config.safeRadius ? `${state.walkProgress}% (Zona Aman)` : `${state.walkProgress}% (${dist}m)`;
+    evaluateSystem();
+  });
+
+  el.autoWalkBtn.addEventListener('click', startAutoWalk);
+  el.alarmSimWalkBtn.addEventListener('click', startAutoWalk);
+
+  el.huCloseBtn.addEventListener('click', hideHeadsUpBanner);
+
+  el.snoozeAlarmBtn.addEventListener('click', () => {
+    state.snoozedUntil = Date.now() + 10000;
+    el.snoozeAlarmBtn.textContent = 'Disenyapkan (10d)...';
+    setTimeout(() => {
+      el.snoozeAlarmBtn.textContent = 'Senyapkan Suara 10 Detik';
+    }, 10000);
+  });
+
+  el.dismissSafeOverlayBtn.addEventListener('click', () => {
+    state.waterLevel = 45;
+    state.walkProgress = 0;
+    gpsTrail.length = 0;
+    el.simWaterSlider.value = 45;
+    el.simWaterVal.textContent = '45 cm';
+    el.simWalkSlider.value = 0;
+    el.simWalkVal.textContent = '0% (Zona Rawan)';
+    evaluateSystem();
+  });
+
+  timers.clockInterval = setInterval(() => {
+    const now = new Date();
+    el.camTimestamp.textContent = now.toTimeString().slice(0, 8) + ' WIB';
+  }, 1000);
+
+  // GLOBAL HARDWARE INTEGRATION HOOK
+  window.updateSensorData = function ({ waterLevel, trashPercent, rainMm } = {}) {
+    if (Number.isFinite(Number(waterLevel))) {
+      state.waterLevel = Number(waterLevel);
+      el.simWaterSlider.value = state.waterLevel;
+      el.simWaterVal.textContent = `${state.waterLevel} cm`;
+    }
+    if (Number.isFinite(Number(trashPercent))) {
+      state.trashPercent = Number(trashPercent);
+      el.simTrashSlider.value = state.trashPercent;
+      el.simTrashVal.textContent = `${state.trashPercent}%`;
+    }
+    if (Number.isFinite(Number(rainMm))) {
+      state.rainMm = Number(rainMm);
+      el.simRainSlider.value = state.rainMm;
+      el.simRainVal.textContent = `${state.rainMm} mm/j`;
+    }
+    evaluateSystem();
+  };
+
+  applyConfigToUI();
+  requestAnimationFrame(mainAnimationLoop);
+})();
+  </script>
+</body>
+</html>
